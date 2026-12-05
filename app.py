@@ -188,7 +188,13 @@ def main():
     except FileNotFoundError:
         settings = {}
     store = CardStore(settings.get("github", {}))
-    admin = st.query_params.get("page") == "admin"
+    analytics_settings = settings.get("analytics", {})
+    store.analytics_secret = str(analytics_settings.get("encryption_secret", settings.get("admin_password", "")))
+    store.analytics_repo = str(analytics_settings.get("repository", store.repo))
+    store.analytics_token = str(analytics_settings.get("token", store.token))
+    store.analytics_branch = str(analytics_settings.get("branch", "analytics"))
+    store.analytics_enabled = bool(analytics_settings.get("enabled", True))
+    admin = st.query_params.get("page") in ("admin", "analytics")
     if admin:
         render_admin(st, store, settings)
     else:
@@ -229,10 +235,12 @@ def render_admin(st, store, settings):
     if st.button("Sign out"):
         st.session_state.clear()
         st.rerun()
+    analytics_panel(st, store)
+    if st.query_params.get("page") == "analytics":
+        return
     if not store.ready:
         st.warning("Configure the GitHub repository and token in Streamlit Secrets to enable durable saving.")
         return
-    analytics_panel(st, store)
     if st.button("Reload saved card"):
         st.session_state.pop("editor_data", None)
         st.session_state.pop("editor_sha", None)
@@ -310,3 +318,4 @@ def render_admin(st, store, settings):
 
 if __name__ == "__main__":
     main()
+

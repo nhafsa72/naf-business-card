@@ -3,7 +3,8 @@ import base64
 import copy
 import io
 from pathlib import Path
-from owner_features import Analytics
+from visitor_analytics import Analytics, EVENTS
+import secrets
 
 def flower():
     return '''<svg viewBox="0 0 160 170" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="currentColor" stroke-width="1.3"><path d="M78 106c-3-27-31-23-41-40-9-18 11-20 9-36-2-17 22-8 32-21 12-13 17 13 30 12 20-2 12 18 26 27 15 13-9 21-7 36 2 18-31 12-49 22Z"/><path d="M79 104C52 65 52 37 70 20M81 104c-2-42 7-62 28-76M80 104c11-33 27-48 49-48M78 104C51 79 39 71 35 58M80 105c-5 30 13 38 4 60M84 147c20-1 24-13 26-20-16 0-25 7-26 20M83 137c-19-1-22-10-24-16 12-1 21 5 24 16"/><path d="m70 100 1-22m7 24 4-28m3 30 12-25m-9 26 18-16"/><circle cx="71" cy="77" r="2"/><circle cx="83" cy="72" r="2"/><circle cx="98" cy="77" r="2"/></g></svg>'''
@@ -33,13 +34,21 @@ def render_card(st,data,vcard,store=None,preview=False):
         output=io.BytesIO()
         qrcode.make(card['public_url']).save(output,format='PNG')
         qr='data:image/png;base64,'+base64.b64encode(output.getvalue()).decode()
+    # Count once per public Streamlit session, not once per component rerun.
+    # Keep a stable action ID so retries cannot double count a saved visit.
+    if not preview and store and not st.session_state.get('admin_auth'):
+        visit_id = st.session_state.setdefault('analytics_visit_id', secrets.token_hex(16))
+        if not st.session_state.get('analytics_visit_saved'):
+            st.session_state['analytics_visit_saved'] = Analytics(store).count('view', visit_id)
     component=components.declare_component('naf_compact_card',path=str(Path(__file__).parent/'frontend'))
     event=component(card=card,vcard=base64.b64encode(vcard(data)).decode(),qr=qr,flower=flower(),preview=preview,key='preview_card' if preview else 'public_card',default=None)
-    if not preview and store and event and event.get('event') in ['view','social','contact','product','qr']:
+    if (not preview and store and not st.session_state.get('admin_auth')
+            and isinstance(event, dict) and event.get('event') in EVENTS and event['event'] != 'view'):
         event_id=event.get('id')
         seen=st.session_state.setdefault('seen_card_events',[])
-        if isinstance(event_id,str) and event_id not in seen:
-            seen.append(event_id)
-            del seen[:-100]
-            if not Analytics(store).count(event['event']):
+        if isinstance(event_id,str) and len(event_id) <= 160 and event_id not in seen:
+            if Analytics(store).count(event['event'], event_id):
+                seen.append(event_id)
+                del seen[:-500]
+            else:
                 st.session_state['analytics_unavailable']=True

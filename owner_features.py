@@ -171,67 +171,6 @@ def owner_fields(st,data,version):
     return data
 
 
-class Analytics:
-    """Only daily aggregate events, no customer identifiers or contact data."""
-    def __init__(self,store):
-        self.store=store
-        self.url=f'https://api.github.com/repos/{store.repo}/contents/data/analytics.json'
-    def request(self,method,payload=None):
-        headers={'Authorization':f'Bearer {self.store.token}','Accept':'application/vnd.github+json','User-Agent':'NAF-card-analytics'}
-        url=self.url+('?ref='+quote(self.store.branch,safe='') if method=='GET' else '')
-        raw=json.dumps(payload).encode() if payload is not None else None
-        if raw:headers['Content-Type']='application/json'
-        with urlopen(Request(url,data=raw,headers=headers,method=method),timeout=8) as response:
-            return json.load(response)
-    def load(self):
-        try:
-            obj=self.request('GET')
-            return json.loads(base64.b64decode(obj['content'])),obj['sha']
-        except HTTPError as error:
-            if error.code==404:return {'days':{}},None
-            raise
-    def count(self,event):
-        if not self.store.ready:return False
-        for attempt in range(2):
-            try:
-                data,sha=self.load()
-                day=datetime.now(timezone.utc).date().isoformat()
-                counts=data.setdefault('days',{}).setdefault(day,{})
-                counts[event]=counts.get(event,0)+1
-                data['days']={k:v for k,v in sorted(data['days'].items())[-180:]}
-                payload={'message':'Update anonymous card activity totals','content':base64.b64encode(json.dumps(data).encode()).decode(),'branch':self.store.branch}
-                if sha:payload['sha']=sha
-                self.request('PUT',payload)
-                return True
-            except HTTPError as error:
-                if error.code not in (409,422):return False
-            except (URLError,TimeoutError,ValueError,KeyError):return False
-        return False
 
-
-def analytics_panel(st,store):
-    with st.expander('Activity dashboard'):
-        st.caption('Approximate browser-session views, social clicks and contact downloads. No customer names, IP addresses or identifiers are stored. Counts begin after this upgrade; they are not historical or guaranteed unique visitors.')
-        try:
-            data,_=Analytics(store).load()
-        except (HTTPError,URLError,TimeoutError,ValueError,KeyError):
-            st.info('Activity totals are temporarily unavailable. Check GitHub storage access.')
-            return
-        totals={}
-        rows=[]
-        for day,counts in sorted(data.get('days',{}).items(),reverse=True):
-            rows.append({'Date (UTC)':day,**counts})
-            for k,v in counts.items():totals[k]=totals.get(k,0)+v
-        cols=st.columns(3)
-        for col,label,key in zip(cols,['Card views','Social clicks','Contact downloads'],['view','social','contact']):col.metric(label,totals.get(key,0))
-        if rows:st.dataframe(rows,use_container_width=True,hide_index=True)
-        else:st.info('No activity recorded yet.')
-        st.download_button('Export activity CSV',csv_totals(rows),'NAF-activity.csv','text/csv')
-
-
-def csv_totals(rows):
-    import csv
-    output=io.StringIO()
-    keys=['Date (UTC)','view','social','contact','product']
-    writer=csv.DictWriter(output,fieldnames=keys,extrasaction='ignore');writer.writeheader();writer.writerows(rows)
-    return output.getvalue()
+# Keep existing imports compatible with the private encrypted tracker.
+from visitor_analytics import Analytics, analytics_panel, csv_totals
