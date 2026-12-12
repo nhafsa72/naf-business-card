@@ -17,7 +17,7 @@ def render_card(st,data,vcard,store=None,preview=False):
         .stApp{background:#fffdf9;color:#302722}
         header[data-testid="stHeader"]{display:none!important}
         [data-testid="stMain"]{overflow:hidden!important;height:100vh!important;height:100dvh!important}
-        [data-testid="stMainBlockContainer"]{max-width:560px!important;padding:0!important;margin:0 auto!important;flex-shrink:0!important;height:100vh!important;height:100dvh!important}
+        [data-testid="stMainBlockContainer"]{width:100%!important;max-width:none!important;padding:0!important;margin:0 auto!important;flex-shrink:0!important;height:100vh!important;height:100dvh!important}
         [data-testid="stVerticalBlock"]{gap:0!important}
         iframe[title*="naf_compact_card"]{border:0!important;display:block!important;width:100%!important;height:100vh!important;height:100dvh!important}
         </style>""",unsafe_allow_html=True)

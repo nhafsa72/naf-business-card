@@ -121,3 +121,44 @@ header .logo img{display:block;width:100%;height:100%;object-fit:contain}
 /* Keep the signature headline on one compact line, with its original styling. */
 #home .hero{container-type:inline-size}
 #home .hero h2{font-size:clamp(16px,5.6cqw,28px);line-height:1.2;white-space:nowrap;margin:8px 0 10px}
+
+/* Keep header icons visible and independent of inherited link/SVG styles. */
+.header-socials{visibility:visible;opacity:1;align-items:center}
+.header-socials .social{color:var(--rose,#925966);flex-shrink:0}
+.header-socials .social span{display:flex;align-items:center;justify-content:center}
+.header-socials .social svg{width:18px;height:18px;fill:none;stroke:currentColor;overflow:visible}
+@media(min-width:900px){
+ body:not(.preview) .shell{background:#fffdf9}
+ body:not(.preview) header{padding:18px max(36px,calc((100vw - 1440px)/2));gap:18px}
+ body:not(.preview) header button.logo{width:76px;height:78px}
+ body:not(.preview) header h1{font-size:38px}
+ body:not(.preview) header .eyebrow{font-size:10px;letter-spacing:.15em}
+ body:not(.preview) .header-socials{gap:12px}
+ body:not(.preview) .header-socials .social{width:44px;min-width:44px;height:44px;padding:10px}
+ body:not(.preview) .header-socials .social svg{width:24px;height:24px}
+ body:not(.preview) .dock.floating-menu{position:relative;inset:auto;transform:none;display:flex;flex-direction:row;justify-content:center;gap:12px;width:100%;padding:10px 28px;border:0;border-bottom:1px solid #eadbd3;border-radius:0;box-shadow:none;background:#fff9f5;flex-shrink:0}
+ body:not(.preview) .dock.floating-menu button{display:flex;align-items:center;justify-content:center;gap:9px;width:auto;height:42px;padding:10px 22px;border-radius:8px}
+ body:not(.preview) .dock.floating-menu .nav-label{position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;white-space:nowrap;font-size:14px}
+ body:not(.preview) main{padding:24px max(36px,calc((100vw - 1440px)/2)) 32px}
+ body:not(.preview) section{padding-top:0}
+ body:not(.preview) #home{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 38px;align-items:start}
+ body:not(.preview) #home[hidden]{display:none}
+ body:not(.preview) #home .hero{grid-column:1;grid-row:1;padding:32px 20px;margin:0}
+ body:not(.preview) #home .hero h2{font-size:clamp(24px,4.5cqw,38px)}
+ body:not(.preview) .hero>p:last-child{font-size:15px;max-width:480px;margin-left:auto;margin-right:auto}
+ body:not(.preview) #upcoming-events{grid-column:2;grid-row:1 / span 2;margin:0}
+ body:not(.preview) .featured-collection{grid-column:1;grid-row:2;text-align:center}
+ body:not(.preview) .invite{font-size:14px;margin-top:0}
+ body:not(.preview) .home-collection-preview{max-width:none;gap:12px;padding:12px;margin-top:14px}
+ body:not(.preview) .collection-shortcut{font-size:14px}
+ body:not(.preview) .event-card{padding:22px}
+ body:not(.preview) .event-copy h3{font-size:30px}
+ body:not(.preview) .event-copy p{font-size:14px;line-height:1.65}
+ body:not(.preview) .event-actions a{font-size:14px}
+ body:not(.preview) .section-title h2{font-size:42px}
+ body:not(.preview) .products{max-width:1160px;margin:24px auto 0;gap:16px}
+ body:not(.preview) #info,body:not(.preview) #contact-us{max-width:1040px;margin:0 auto}
+ body:not(.preview) .contact-socials{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body:not(.preview) .actions{display:flex;justify-content:center;gap:16px;padding:14px 36px;background:#fff9f5;border-top:1px solid #eadbd3;box-shadow:none}
+ body:not(.preview) .actions a{width:250px;font-size:14px}
+}

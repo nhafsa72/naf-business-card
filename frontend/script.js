@@ -158,7 +158,14 @@ function draw(args){config=args;document.body.classList.toggle('preview',!!args.
   $('steps').replaceChildren(...(d.order_steps||[]).map(s=>text('li',s)));const delivery=$('delivery'),policies=$('policies');delivery.replaceChildren();policies.replaceChildren();Object.entries(d.delivery||{}).forEach(([key,value])=>{if(!value)return;const p=document.createElement('p');const names={area:'Where we deliver',pickup:'Pickup',processing:'When we ship',payment:'Payment options',returns:'Returns'};p.append(text('strong',names[key]||key),document.createTextNode(value));(key==='payment'||key==='returns'?policies:delivery).append(p);});const faqs=$('faqs');faqs.replaceChildren();(d.faqs||[]).forEach(f=>{const details=document.createElement('details');details.append(text('summary',f.question),text('div',f.answer,'detail-body'));faqs.append(details);});
   renderContact(d);
   $('qr').hidden=!args.qr;if(args.qr)$('qr').src=args.qr;$('qr-note').textContent=args.qr?'Scan to open our digital card.':'QR sharing becomes available after the published card URL is set.';$('qr-download').hidden=!args.qr;if(args.qr)$('qr-download').href=args.qr;$('qr-download').onclick=()=>event('qr');$('copy').disabled=!d.public_url;
-  setTab(activeTab);send('streamlit:setFrameHeight',{height:610});if(!viewed&&!args.preview){viewed=true;event('view');}}
+  setTab(activeTab);syncViewport();if(!viewed&&!args.preview){viewed=true;event('view');}}
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(config.card.public_url);$('share-status').textContent='Card link copied.';event('copy');}catch{$('share-status').textContent=config.card.public_url||'Set the card URL first.';}});
-window.addEventListener('message',e=>{if(e.source!==window.parent||e.data.type!=='streamlit:render')return;const signature=JSON.stringify(e.data.args);if(signature!==lastSignature){lastSignature=signature;draw(e.data.args);}else send('streamlit:setFrameHeight',{height:610});});send('streamlit:componentReady',{apiVersion:1});
+window.addEventListener('message',e=>{if(e.source!==window.parent||e.data.type!=='streamlit:render')return;const signature=JSON.stringify(e.data.args);if(signature!==lastSignature){lastSignature=signature;draw(e.data.args);}else syncViewport();});send('streamlit:componentReady',{apiVersion:1});
 
+
+function syncViewport(){
+ const desktop=!document.body.classList.contains('preview')&&window.innerWidth>=900;
+ document.querySelector('[role="tablist"]').setAttribute('aria-orientation',desktop?'horizontal':'vertical');
+ send('streamlit:setFrameHeight',{height:config?.preview?610:window.innerHeight});
+}
+window.addEventListener('resize',syncViewport);
