@@ -101,7 +101,7 @@ function updateEvents(card,now=new Date()){
     }
     container.append(stack);
     if(entries.length>1){
-      const toggle=text('button',eventsExpanded?'Show featured event':'View all events ('+entries.length+')','events-toggle');
+      const toggle=text('button',eventsExpanded?'Show featured event ↗':'View all events ('+entries.length+') ↗','events-toggle');
       toggle.type='button';toggle.setAttribute('aria-expanded',String(eventsExpanded));toggle.setAttribute('aria-controls','event-cards');
       toggle.onclick=()=>{eventsExpanded=!eventsExpanded;updateEvents(config.card);container.querySelector('.events-toggle')?.focus();};
       container.append(toggle);
@@ -134,11 +134,11 @@ function renderContact(card){
   if(valid){$('email-address').textContent=email;$('email-button').href='mailto:'+email;$('email-button').onclick=()=>event('email');}
 }
 
-function draw(args){config=args;document.body.classList.toggle('preview',!!args.preview);const d=args.card;document.documentElement.style.setProperty('--ink',d.foreground);document.documentElement.style.setProperty('--accent',d.accent);document.documentElement.style.setProperty('--blush',d.background);$('name').textContent=d.name;$('tagline').textContent=d.tagline;$('description').textContent=d.description;
+function draw(args){$('copyright-year').textContent=new Date().getFullYear();config=args;document.body.classList.toggle('preview',!!args.preview);const d=args.card;document.documentElement.style.setProperty('--ink',d.foreground);document.documentElement.style.setProperty('--accent',d.accent);document.documentElement.style.setProperty('--blush',d.background);$('name').textContent=d.name;$('tagline').textContent=d.tagline;$('description').textContent=d.description;
   const logo=$('logo');logo.replaceChildren();if(d.logo){const img=document.createElement('img');img.src=d.logo;img.alt=d.name+' logo';logo.append(img);}else{logo.innerHTML=args.flower;}
   const note=d.announcement||{};const expired=note.expires&&new Date(note.expires+'T23:59:59Z')<new Date();$('announcement').hidden=!(note.visible&&note.text&&!expired);$('announcement').textContent=note.text||'';
   updateEvents(d);
-  const socials=$('socials');socials.replaceChildren();let instagram='https://www.instagram.com/nafbynafees/';withFacebook(d.links).filter(r=>r.visible).forEach(row=>{if(!safeUrl(row.url))return;const key=row.url.includes('instagram.com')?'instagram':row.url.includes('tiktok.com')?'tiktok':new URL(row.url).hostname.replace(/^www\./,'')==='facebook.com'?'facebook':'other';if(key==='instagram')instagram=row.url;const a=anchor('',row.url,'social');a.setAttribute('aria-label',row.label);a.title=row.label;const span=document.createElement('span');span.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[key]+'</svg>';a.append(span);socials.append(a);});
+  const socials=$('socials');socials.replaceChildren();let instagram='https://www.instagram.com/nafbynafees/';headerSocialLinks(d.links).forEach(row=>{if(!safeUrl(row.url))return;const key=row.url.includes('instagram.com')?'instagram':row.url.includes('tiktok.com')?'tiktok':new URL(row.url).hostname.replace(/^www\./,'')==='facebook.com'?'facebook':'other';if(key==='instagram')instagram=row.url;const a=anchor('',row.url,'social');a.setAttribute('aria-label',row.label);a.title=row.label;const span=document.createElement('span');span.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">'+icons[key]+'</svg>';a.append(span,text('span',row.label,'social-label'));socials.append(a);});
   $('etsy-updates').href=instagram;$('etsy-updates').onclick=()=>event('social');$('order').href=instagram;$('order').onclick=()=>event('social');$('contact').href='data:text/vcard;base64,'+args.vcard;$('contact').onclick=()=>event('contact');
   const grid=$('products');grid.replaceChildren();
   const collectionPhotos=[
@@ -172,3 +172,15 @@ function syncViewport(){
  send('streamlit:setFrameHeight',{height:config?.preview?610:window.innerHeight});
 }
 window.addEventListener('resize',syncViewport);
+
+function headerSocialLinks(links=[]){
+ const defaults=[
+ {label:'Instagram',host:'instagram.com',url:'https://www.instagram.com/nafbynafees/'},
+ {label:'TikTok',host:'tiktok.com',url:'https://www.tiktok.com/@nafbynafees'},
+ {label:'Facebook',host:'facebook.com',url:'https://www.facebook.com/profile.php?id=61597237701175'}
+ ];
+ return defaults.map(platform=>{
+ const configured=links.find(row=>{try{return safeUrl(row.url)&&new URL(row.url).hostname.replace(/^www\./,'')===platform.host;}catch{return false;}});
+ return {label:platform.label,url:configured?.url||platform.url};
+ });
+}

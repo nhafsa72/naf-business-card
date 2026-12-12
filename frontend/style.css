@@ -206,3 +206,32 @@ header .logo img{display:block;width:100%;height:100%;object-fit:contain}
  body:not(.preview) .event-copy h3{font-size:22px}
  body:not(.preview) .event-body{gap:8px}
 }
+
+/* Shared desktop gutters align the brand, hero, feature cards and footer. */
+.social-label{display:none}
+.site-footer{flex-shrink:0;padding:12px 18px;color:#756158;font-size:10px;background:#fffdf9}
+@media(min-width:900px){
+ body:not(.preview){--page-gutter:max(28px,calc((100vw - 1500px)/2))}
+ body:not(.preview) header{padding-left:var(--page-gutter);padding-right:var(--page-gutter)}
+ body:not(.preview) main{padding-left:var(--page-gutter);padding-right:var(--page-gutter)}
+ body:not(.preview) .site-footer{padding:16px var(--page-gutter);border-top:1px solid #eadbd3;font-size:11px}
+ body:not(.preview) .dock.floating-menu button,
+ body:not(.preview) .dock.floating-menu button[aria-selected=true],
+ body:not(.preview) .dock.floating-menu button:hover:not([aria-selected=true]){
+ background:transparent;color:var(--ink);border-radius:0;box-shadow:none;border-bottom:2px solid transparent
+ }
+ body:not(.preview) .dock.floating-menu button[aria-selected=true]{border-bottom-color:var(--rose);color:var(--rose)}
+ body:not(.preview) .dock.floating-menu button:hover{color:var(--rose)}
+ body:not(.preview) .header-socials{display:flex!important;visibility:visible!important;opacity:1!important;gap:12px;min-height:24px}
+ body:not(.preview) .header-socials .social{display:flex!important;align-items:center;gap:5px;width:auto;min-width:0;height:24px;min-height:24px;padding:0;color:#945665;background:transparent}
+ body:not(.preview) .header-socials .social svg{display:block!important;visibility:visible!important;opacity:1!important;flex-shrink:0;width:18px;height:18px;stroke:#945665;stroke-width:1.7;fill:none}
+ body:not(.preview) .header-socials .social-label{display:block;font:10px/1.2 'DM Sans',Arial,sans-serif}
+ body:not(.preview) .events-feature{display:flex;flex-direction:column}
+ body:not(.preview) #upcoming-events{flex:1;display:flex;flex-direction:column}
+ body:not(.preview) .events-toggle{align-self:flex-end;margin:auto 0 0;padding:18px 0 0;min-height:36px;border:0;border-radius:0;background:transparent;box-shadow:none;text-decoration:underline;text-underline-offset:4px;font-size:12px;text-align:right}
+ body:not(.preview) .events-toggle:hover{background:transparent;color:var(--rose)}
+}
+@media(min-width:900px) and (max-width:1100px){
+ body:not(.preview) .header-socials{gap:9px}
+ body:not(.preview) .header-socials .social-label{font-size:9px}
+}
