@@ -9,7 +9,7 @@ function setTab(id,focus=false){if(id!==activeTab){const kind={collection:'colle
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
 document.querySelectorAll('[role=tab]').forEach(b=>b.addEventListener('keydown',e=>{const tabs=['home','collection','info','contact-us'];let i=tabs.indexOf(activeTab);if(['ArrowRight','ArrowLeft','ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?3:(i+(['ArrowRight','ArrowDown'].includes(e.key)?1:3))%4;setTab(tabs[next],true)}}));
 function withFacebook(links=[]){const rows=[...links];if(!rows.some(row=>{try{return new URL(row.url).hostname.replace(/^www\./,'')==='facebook.com';}catch{return false;}}))rows.push({label:'Facebook',url:'https://www.facebook.com/profile.php?id=61597237701175',visible:true});return rows;}
-const icons={facebook:'<path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h2V1.5A25 25 0 0 0 15 1c-3 0-5 1.8-5 5v3H7v4h3v8"/>',instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',tiktok:'<path d="M14 3v12a4 4 0 1 1-4-4M14 3c0 4 3 6 6 6"/>',other:'<path d="m10 8 3-3a5 5 0 0 1 7 7l-3 3M14 16l-3 3a5 5 0 0 1-7-7l3-3M8 16l8-8"/>'};
+const icons={etsy:'<path d="M5 21V3h14M5 12h11M5 21h14M19 3v4m0 10v4"/>',facebook:'<path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h2V1.5A25 25 0 0 0 15 1c-3 0-5 1.8-5 5v3H7v4h3v8"/>',instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',tiktok:'<path d="M14 3v12a4 4 0 1 1-4-4M14 3c0 4 3 6 6 6"/>',other:'<path d="m10 8 3-3a5 5 0 0 1 7 7l-3 3M14 16l-3 3a5 5 0 0 1-7-7l3-3M8 16l8-8"/>'};
 
 // Convert venue-local times to UTC, including daylight saving transitions.
 function eventInstant(date,time,zone){
@@ -120,13 +120,13 @@ window.addEventListener('focus',()=>{if(config)updateEvents(config.card)});
 
 function renderContact(card){
   const socials=$('contact-socials');socials.replaceChildren();
-  withFacebook(card.links).filter(row=>row.visible&&safeUrl(row.url)).forEach(row=>{
+  withEtsy(card.links).filter(row=>row.visible&&safeUrl(row.url)).forEach(row=>{
     const a=anchor('',row.url,'contact-social-button');
     const host=new URL(row.url).hostname.replace(/^www\./,'');
-    const key=host==='instagram.com'?'instagram':host==='tiktok.com'?'tiktok':host==='facebook.com'?'facebook':'other';
+    const key=host==='instagram.com'?'instagram':host==='tiktok.com'?'tiktok':host==='facebook.com'?'facebook':host==='nafbynafees.etsy.com'||host==='etsy.com'?'etsy':'other';
     const icon=document.createElement('span');icon.className='contact-social-icon';icon.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[key]+'</svg>';
     const copy=text('span','','contact-social-copy');
-    copy.append(text('strong',row.label),text('small',key==='instagram'?'Browse & message us to order':key==='tiktok'?'Watch our latest videos':key==='facebook'?'Follow our Page & updates':'Visit our page'));
+    copy.append(text('strong',row.label),text('small',key==='instagram'?'Browse & message us to order':key==='tiktok'?'Watch our latest videos':key==='facebook'?'Follow our Page & updates':key==='etsy'?'Shop our jewelry & accessories':'Visit our page'));
     a.append(icon,copy);socials.append(a);
   });
   const email=String(card.email||'').trim(),valid=/^[^\s@\r\n]+@[^\s@\r\n]+\.[^\s@\r\n]+$/.test(email);
@@ -139,7 +139,7 @@ function draw(args){$('copyright-year').textContent=new Date().getFullYear();con
   const note=d.announcement||{};const expired=note.expires&&new Date(note.expires+'T23:59:59Z')<new Date();$('announcement').hidden=!(note.visible&&note.text&&!expired);$('announcement').textContent=note.text||'';
   updateEvents(d);
   const socials=$('socials');socials.replaceChildren();let instagram='https://www.instagram.com/nafbynafees/';headerSocialLinks(d.links).forEach(row=>{if(!safeUrl(row.url))return;const key=row.url.includes('instagram.com')?'instagram':row.url.includes('tiktok.com')?'tiktok':new URL(row.url).hostname.replace(/^www\./,'')==='facebook.com'?'facebook':'other';if(key==='instagram')instagram=row.url;const a=anchor('',row.url,'social');a.setAttribute('aria-label',row.label);a.title=row.label;const span=document.createElement('span');span.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">'+icons[key]+'</svg>';a.append(span,text('span',row.label,'social-label'));socials.append(a);});
-  $('etsy-updates').href=instagram;$('etsy-updates').onclick=()=>event('social');$('order').href=instagram;$('order').onclick=()=>event('social');$('contact').href='data:text/vcard;base64,'+args.vcard;$('contact').onclick=()=>event('contact');
+  $('etsy-shop').href='https://nafbynafees.etsy.com';$('etsy-shop').onclick=()=>event('product');$('order').href=instagram;$('order').onclick=()=>event('social');$('contact').href='data:text/vcard;base64,'+args.vcard;$('contact').onclick=()=>event('contact');
   const grid=$('products');grid.replaceChildren();
   const collectionPhotos=[
     {src:'collection/gold-bangles.jpg',alt:'Gold-tone bangles with hanging charms'},
@@ -183,4 +183,10 @@ function headerSocialLinks(links=[]){
  const configured=links.find(row=>{try{return safeUrl(row.url)&&new URL(row.url).hostname.replace(/^www\./,'')===platform.host;}catch{return false;}});
  return {label:platform.label,url:configured?.url||platform.url};
  });
+}
+
+function withEtsy(links=[]){
+ const rows=withFacebook(links).filter(row=>{try{const host=new URL(row.url).hostname;return host!=='etsy.com'&&!host.endsWith('.etsy.com');}catch{return true;}});
+ rows.push({label:'Etsy shop',url:'https://nafbynafees.etsy.com',visible:true});
+ return rows;
 }
