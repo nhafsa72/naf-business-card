@@ -139,7 +139,7 @@ function draw(args){config=args;document.body.classList.toggle('preview',!!args.
   const note=d.announcement||{};const expired=note.expires&&new Date(note.expires+'T23:59:59Z')<new Date();$('announcement').hidden=!(note.visible&&note.text&&!expired);$('announcement').textContent=note.text||'';
   updateEvents(d);
   const socials=$('socials');socials.replaceChildren();let instagram='https://www.instagram.com/nafbynafees/';withFacebook(d.links).filter(r=>r.visible).forEach(row=>{if(!safeUrl(row.url))return;const key=row.url.includes('instagram.com')?'instagram':row.url.includes('tiktok.com')?'tiktok':new URL(row.url).hostname.replace(/^www\./,'')==='facebook.com'?'facebook':'other';if(key==='instagram')instagram=row.url;const a=anchor('',row.url,'social');a.setAttribute('aria-label',row.label);a.title=row.label;const span=document.createElement('span');span.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[key]+'</svg>';a.append(span);socials.append(a);});
-  $('order').href=instagram;$('order').onclick=()=>event('social');$('contact').href='data:text/vcard;base64,'+args.vcard;$('contact').onclick=()=>event('contact');
+  $('etsy-updates').href=instagram;$('etsy-updates').onclick=()=>event('social');$('order').href=instagram;$('order').onclick=()=>event('social');$('contact').href='data:text/vcard;base64,'+args.vcard;$('contact').onclick=()=>event('contact');
   const grid=$('products');grid.replaceChildren();
   const collectionPhotos=[
     {src:'collection/gold-bangles.jpg',alt:'Gold-tone bangles with hanging charms'},
@@ -165,7 +165,10 @@ window.addEventListener('message',e=>{if(e.source!==window.parent||e.data.type!=
 
 function syncViewport(){
  const desktop=!document.body.classList.contains('preview')&&window.innerWidth>=900;
- document.querySelector('[role="tablist"]').setAttribute('aria-orientation',desktop?'horizontal':'vertical');
+ const menu=document.querySelector('[role="tablist"]'),actions=document.querySelector('.actions'),header=document.querySelector('header');
+ menu.setAttribute('aria-orientation',desktop?'horizontal':'vertical');
+ if(desktop){header.insertBefore(menu,document.querySelector('.header-tools'));document.querySelector('.header-tools').append(actions);}
+ else{document.querySelector('.shell').insertBefore(menu,$('announcement'));document.querySelector('.shell').append(actions);}
  send('streamlit:setFrameHeight',{height:config?.preview?610:window.innerHeight});
 }
 window.addEventListener('resize',syncViewport);

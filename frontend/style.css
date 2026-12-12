@@ -127,38 +127,82 @@ header .logo img{display:block;width:100%;height:100%;object-fit:contain}
 .header-socials .social{color:var(--rose,#925966);flex-shrink:0}
 .header-socials .social span{display:flex;align-items:center;justify-content:center}
 .header-socials .social svg{width:18px;height:18px;fill:none;stroke:currentColor;overflow:visible}
+
+/* Landing page features share the original blush, gold and serif identity. */
+.header-brand{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+.feature-heading{display:none}
+.etsy-feature{margin-top:20px;padding:24px;border:1px solid #eadbd3;border-radius:16px;background:linear-gradient(145deg,#f9e9e9,#fff8ee);text-align:center}
+.etsy-feature .feature-heading{display:block}
+.feature-heading h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;font-weight:500;margin:8px 0 16px}
+.etsy-symbol{width:76px;height:76px;margin:20px auto 16px;color:var(--accent)}
+.etsy-symbol svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.coming-soon{display:inline-block;padding:7px 14px;border:1px solid #d8bdaa;border-radius:30px;font-size:10px;letter-spacing:.15em;color:var(--accent)}
+.etsy-feature>p{font-size:13px;line-height:1.8;max-width:330px;margin:18px auto}
 @media(min-width:900px){
  body:not(.preview) .shell{background:#fffdf9}
- body:not(.preview) header{padding:18px max(36px,calc((100vw - 1440px)/2));gap:18px}
- body:not(.preview) header button.logo{width:76px;height:78px}
- body:not(.preview) header h1{font-size:38px}
- body:not(.preview) header .eyebrow{font-size:10px;letter-spacing:.15em}
- body:not(.preview) .header-socials{gap:12px}
- body:not(.preview) .header-socials .social{width:44px;min-width:44px;height:44px;padding:10px}
- body:not(.preview) .header-socials .social svg{width:24px;height:24px}
- body:not(.preview) .dock.floating-menu{position:relative;inset:auto;transform:none;display:flex;flex-direction:row;justify-content:center;gap:12px;width:100%;padding:10px 28px;border:0;border-bottom:1px solid #eadbd3;border-radius:0;box-shadow:none;background:#fff9f5;flex-shrink:0}
- body:not(.preview) .dock.floating-menu button{display:flex;align-items:center;justify-content:center;gap:9px;width:auto;height:42px;padding:10px 22px;border-radius:8px}
- body:not(.preview) .dock.floating-menu .nav-label{position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;white-space:nowrap;font-size:14px}
- body:not(.preview) main{padding:24px max(36px,calc((100vw - 1440px)/2)) 32px}
+ body:not(.preview) header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:18px;padding:18px 28px}
+ body:not(.preview) .header-brand{gap:10px}
+ body:not(.preview) header button.logo{flex:0 0 50px;width:50px;height:60px}
+ body:not(.preview) header h1{font-size:clamp(23px,2vw,32px);margin:5px 0}
+ body:not(.preview) header .eyebrow{font-size:8px;letter-spacing:.08em}
+ body:not(.preview) .header-tools{display:flex;flex-direction:column;align-items:flex-end;gap:9px;min-width:0}
+ body:not(.preview) .header-socials{gap:8px}
+ body:not(.preview) .header-socials .social{width:25px;min-width:25px;height:24px;min-height:24px;padding:3px}
+ body:not(.preview) .header-socials .social svg{width:18px;height:18px}
+ body:not(.preview) .dock.floating-menu{position:static;inset:auto;transform:none;display:flex;flex-direction:row;justify-content:center;gap:3px;width:auto;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent;backdrop-filter:none}
+ body:not(.preview) .dock.floating-menu button{display:flex;align-items:center;justify-content:center;width:auto;height:42px;padding:9px 12px;border-radius:7px}
+ body:not(.preview) .dock.floating-menu svg{display:none}
+ body:not(.preview) .dock.floating-menu .nav-label{position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;white-space:nowrap;font-size:13px}
+ body:not(.preview) .header-tools .actions{display:flex;gap:8px;padding:0;border:0;box-shadow:none;background:transparent}
+ body:not(.preview) .header-tools .actions a{width:auto;white-space:nowrap;min-height:36px;padding:9px 12px;font-size:11px;border-radius:7px}
+ body:not(.preview) main{padding:30px max(28px,calc((100vw - 1500px)/2)) 40px}
  body:not(.preview) section{padding-top:0}
- body:not(.preview) #home{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 38px;align-items:start}
+ body:not(.preview) #home{display:block}
  body:not(.preview) #home[hidden]{display:none}
- body:not(.preview) #home .hero{grid-column:1;grid-row:1;padding:32px 20px;margin:0}
- body:not(.preview) #home .hero h2{font-size:clamp(24px,4.5cqw,38px)}
- body:not(.preview) .hero>p:last-child{font-size:15px;max-width:480px;margin-left:auto;margin-right:auto}
- body:not(.preview) #upcoming-events{grid-column:2;grid-row:1 / span 2;margin:0}
- body:not(.preview) .featured-collection{grid-column:1;grid-row:2;text-align:center}
- body:not(.preview) .invite{font-size:14px;margin-top:0}
- body:not(.preview) .home-collection-preview{max-width:none;gap:12px;padding:12px;margin-top:14px}
- body:not(.preview) .collection-shortcut{font-size:14px}
- body:not(.preview) .event-card{padding:22px}
- body:not(.preview) .event-copy h3{font-size:30px}
- body:not(.preview) .event-copy p{font-size:14px;line-height:1.65}
- body:not(.preview) .event-actions a{font-size:14px}
+ body:not(.preview) #home .hero{width:100%;padding:52px 24px 48px;margin:0 0 28px;border:1px solid #eedbd3;border-radius:20px;background:radial-gradient(ellipse at 15% 0%,#f5dddf 0%,transparent 60%),radial-gradient(ellipse at 95% 100%,#eee2c8 0%,transparent 65%),#fff9f5}
+ body:not(.preview) #home .hero h2{font-size:clamp(38px,4.2vw,64px);margin:16px 0 18px}
+ body:not(.preview) .hero>p:last-child{font-size:15px;line-height:1.8;max-width:650px;margin-left:auto;margin-right:auto}
+ body:not(.preview) .home-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+ body:not(.preview) .landing-card{min-width:0;padding:24px;border:1px solid #eadbd3;border-radius:18px;background:#fffaf6;box-shadow:0 7px 24px #603a2210;text-align:left}
+ body:not(.preview) .feature-heading{display:block}
+ body:not(.preview) .feature-heading .eyebrow{font-size:9px;letter-spacing:.13em}
+ body:not(.preview) .feature-heading h2{font-size:32px;margin:8px 0 20px}
+ body:not(.preview) .featured-collection{display:flex;flex-direction:column}
+ body:not(.preview) .invite{font-size:13px;line-height:1.7;text-align:left;margin:0 0 10px}
+ body:not(.preview) .home-collection-preview{max-width:none;gap:6px;padding:0;margin:10px 0 20px;border:0;background:none}
+ body:not(.preview) .home-collection-preview img{border-radius:7px}
+ body:not(.preview) .collection-shortcut{font-size:12px;line-height:1.6;padding-top:10px;text-align:left}
+ body:not(.preview) .featured-collection .collection-shortcut{margin-top:auto}
+ body:not(.preview) #upcoming-events{margin:0}
+ body:not(.preview) .event-card{padding:14px;box-shadow:none}
+ body:not(.preview) .event-copy h3{font-size:24px}
+ body:not(.preview) .event-copy p{font-size:12px;line-height:1.6}
+ body:not(.preview) .event-top{gap:8px}
+ body:not(.preview) .event-actions{gap:7px}
+ body:not(.preview) .event-actions a{font-size:11px;min-width:100px;padding:8px}
+ body:not(.preview) .events-toggle{font-size:12px}
+ body:not(.preview) .etsy-feature{display:flex;flex-direction:column;align-items:flex-start;text-align:left;margin:0;background:linear-gradient(145deg,#f9e9e9,#fff8ee)}
+ body:not(.preview) .etsy-symbol{margin:0 0 14px;width:64px;height:64px}
+ body:not(.preview) .etsy-feature>p{font-size:13px;line-height:1.8;margin:16px 0}
+ body:not(.preview) .etsy-feature .collection-shortcut{margin-top:auto}
  body:not(.preview) .section-title h2{font-size:42px}
  body:not(.preview) .products{max-width:1160px;margin:24px auto 0;gap:16px}
  body:not(.preview) #info,body:not(.preview) #contact-us{max-width:1040px;margin:0 auto}
  body:not(.preview) .contact-socials{grid-template-columns:repeat(3,minmax(0,1fr))}
- body:not(.preview) .actions{display:flex;justify-content:center;gap:16px;padding:14px 36px;background:#fff9f5;border-top:1px solid #eadbd3;box-shadow:none}
- body:not(.preview) .actions a{width:250px;font-size:14px}
+}
+@media(min-width:1400px){
+ body:not(.preview) header{padding-left:40px;padding-right:40px}
+ body:not(.preview) .dock.floating-menu button{padding:12px 18px}
+ body:not(.preview) .header-tools .actions a{font-size:12px;padding:10px 16px}
+}
+
+@media(min-width:900px) and (max-width:1100px){
+ body:not(.preview) .home-cards{gap:16px}
+ body:not(.preview) .landing-card{padding:18px}
+ body:not(.preview) .feature-heading h2{font-size:27px}
+ body:not(.preview) .event-card{padding:11px}
+ body:not(.preview) .event-badges{max-width:100%;flex-wrap:wrap;gap:4px}
+ body:not(.preview) .event-badges .event-booth,body:not(.preview) .event-timer-badge{width:85px;font-size:10px}
+ body:not(.preview) .event-copy h3{font-size:22px}
+ body:not(.preview) .event-body{gap:8px}
 }
