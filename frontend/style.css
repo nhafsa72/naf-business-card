@@ -253,22 +253,6 @@ header .logo img{display:block;width:100%;height:100%;object-fit:contain}
 /* Vector arrows inherit the link color without a platform emoji glyph. */
 .link-arrow{display:inline-block;width:13px;height:13px;margin-left:3px;vertical-align:-2px;fill:none;stroke:currentColor;flex-shrink:0;pointer-events:none}
 
-/* Mobile shop announcement is visible immediately after the hero. */
-.etsy-announcement{display:none}
-@media(max-width:899px){
- .etsy-announcement{display:flex;align-items:center;position:relative;height:72px;margin:12px 0 16px;border:1px solid #ead6ca;border-radius:15px;overflow:hidden;color:var(--accent);background:radial-gradient(ellipse at 90% 10%,#d9bb7d38,transparent 60%),radial-gradient(ellipse at 20% 60%,#f4dce3a3,transparent 70%),#fffdf9}
- .etsy-announcement-track{display:flex;flex:none;width:max-content;animation:etsy-announcement-scroll 20s linear infinite}
- .etsy-announcement-copy{display:block;flex:none;white-space:nowrap;padding-right:36px;font-size:14px;font-weight:500;letter-spacing:.015em}
- .etsy-announcement-divider{padding:0 8px;color:var(--rose)}
- .etsy-announcement:hover .etsy-announcement-track,.etsy-announcement:focus-visible .etsy-announcement-track{animation-play-state:paused}
-}
-@keyframes etsy-announcement-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){
- .etsy-announcement-track{animation:none;width:100%}
- .etsy-announcement-copy{white-space:normal;text-align:center;padding:0 12px;width:100%;font-size:13px}
- .etsy-announcement-copy+.etsy-announcement-copy{display:none}
-}
-
 /* Header-anchored mobile navigation replaces the floating side rail. */
 .menu-toggle{display:none;color:var(--accent);border:0;background:transparent;padding:5px;width:32px;height:40px;flex-shrink:0;align-items:center;justify-content:center}
 #site-navigation[hidden]{display:none!important}
@@ -309,4 +293,21 @@ header .logo img{display:block;width:100%;height:100%;object-fit:contain}
  body:not(.preview) header button.logo{width:40px;flex-basis:40px}
  body:not(.preview) .dock.floating-menu button{padding:9px 8px}
  body:not(.preview) .dock.floating-menu .nav-label{font-size:12px}
+}
+
+/* One fixed-height Etsy card replaces the ticker and duplicate shop card. */
+.etsy-compact-card{display:flex;align-items:center;gap:12px;height:72px;margin:12px 0 16px;padding:10px 14px;border:1px solid #ead6ca;border-radius:15px;color:var(--accent);background:radial-gradient(ellipse at 90% 10%,#d9bb7d38,transparent 60%),radial-gradient(ellipse at 20% 60%,#f4dce3a3,transparent 70%),#fffdf9}
+.etsy-compact-icon{display:flex;flex:0 0 36px;width:36px;height:42px;align-items:center;justify-content:center;color:var(--accent)}
+.etsy-compact-icon svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.etsy-compact-title{flex:1;min-width:0;margin:0;font:500 clamp(22px,6vw,32px)/1.1 'Cormorant Garamond',Georgia,serif;white-space:nowrap;color:var(--ink)}
+.etsy-shop-button{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;min-height:36px;padding:9px 13px;border-radius:8px;background:var(--accent);color:#fff;font-size:12px;font-weight:500;white-space:nowrap}
+.etsy-shop-button:hover{background:#5d4426}
+@media(max-width:350px){
+ .etsy-compact-card{gap:8px;padding:10px 12px}
+ .etsy-compact-icon{flex-basis:28px;width:28px;height:36px}
+ .etsy-shop-button{padding:9px 11px;font-size:11px}
+}
+@media(min-width:900px){
+ body:not(.preview) .home-cards{grid-template-columns:minmax(0,1fr)}
+ body:not(.preview) .etsy-compact-card{margin:0 0 28px}
 }
