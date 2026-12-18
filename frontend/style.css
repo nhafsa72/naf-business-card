@@ -32,15 +32,15 @@ header{position:relative;z-index:10;gap:9px;padding:12px 14px}
 header h1{font-size:27px;margin:5px 0;white-space:nowrap}
 header .eyebrow{font-size:8px;letter-spacing:.07em}
 .header-tools{display:flex;align-items:center;gap:1px;flex-shrink:0}
-.header-socials{display:flex;gap:0;margin:0;flex-wrap:nowrap}
-.header-socials .social{display:grid;place-items:center;flex:none;min-width:29px;width:29px;min-height:40px;height:40px;padding:6px;border:0;border-radius:0;background:transparent}
-.header-socials .social:hover{background:transparent;color:var(--accent)}
-.header-socials .social svg{display:block;width:17px;height:17px;stroke:currentColor}
+.header-platform-links{display:flex;gap:0;margin:0;flex-wrap:nowrap}
+.header-platform-links .platform-link{display:grid;place-items:center;flex:none;min-width:29px;width:29px;min-height:40px;height:40px;padding:6px;border:0;border-radius:0;background:transparent}
+.header-platform-links .platform-link:hover{background:transparent;color:var(--accent)}
+.header-platform-links .platform-link svg{display:block;width:17px;height:17px;stroke:currentColor}
 main{padding:0 18px 15px}
 
 .actions{padding:10px 15px max(42px,calc(env(safe-area-inset-bottom) + 15px));grid-template-columns:1.5fr 1fr}
 .preview .actions{padding-bottom:12px}
-@media(max-width:350px){header{padding:10px;gap:6px}.logo{width:40px;height:53px}header h1{font-size:23px}header .eyebrow{font-size:7px;letter-spacing:0}.header-socials .social{width:26px;min-width:26px;padding:4px}.navigation>summary{width:28px}main{padding:0 12px 12px}.actions{padding-left:10px;padding-right:10px;gap:6px}.actions a{font-size:12px}}
+@media(max-width:350px){header{padding:10px;gap:6px}.logo{width:40px;height:53px}header h1{font-size:23px}header .eyebrow{font-size:7px;letter-spacing:0}.header-platform-links .platform-link{width:26px;min-width:26px;padding:4px}.navigation>summary{width:28px}main{padding:0 12px 12px}.actions{padding-left:10px;padding-right:10px;gap:6px}.actions a{font-size:12px}}
 
 /* Collection photos keep their portrait composition at every screen width. */
 .collection-photo{margin:0;min-width:0}
@@ -70,7 +70,7 @@ header .logo img{display:block;width:100%;height:100%;object-fit:contain}
 @media(max-width:350px){header button.logo{width:47px;height:53px}}
 
 /* Keep all three social icons comfortable beside the wordmark on phones. */
-@media(max-width:400px){header h1{font-size:22px}header button.logo{width:47px;height:53px}.header-socials .social{width:26px;min-width:26px;padding:4px}}
+@media(max-width:400px){header h1{font-size:22px}header button.logo{width:47px;height:53px}.header-platform-links .platform-link{width:26px;min-width:26px;padding:4px}}
 
 /* Countdown and layered event cards. Expanded events remain in normal flow. */
 .event-stack{position:relative;isolation:isolate}
@@ -123,10 +123,10 @@ header .logo img{display:block;width:100%;height:100%;object-fit:contain}
 #home .hero h2{font-size:clamp(16px,5.6cqw,28px);line-height:1.2;white-space:nowrap;margin:8px 0 10px}
 
 /* Keep header icons visible and independent of inherited link/SVG styles. */
-.header-socials{visibility:visible;opacity:1;align-items:center}
-.header-socials .social{color:var(--rose,#925966);flex-shrink:0}
-.header-socials .social span{display:flex;align-items:center;justify-content:center}
-.header-socials .social svg{width:18px;height:18px;fill:none;stroke:currentColor;overflow:visible}
+.header-platform-links{visibility:visible;opacity:1;align-items:center}
+.header-platform-links .platform-link{color:var(--rose,#925966);flex-shrink:0}
+.header-platform-links .platform-link .platform-icon{display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.header-platform-links .platform-link svg{width:18px;height:18px;fill:none;stroke:currentColor;overflow:visible}
 
 /* Landing page features share the original blush, gold and serif identity. */
 .header-brand{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
@@ -146,9 +146,9 @@ header .logo img{display:block;width:100%;height:100%;object-fit:contain}
  body:not(.preview) header h1{font-size:clamp(23px,2vw,32px);margin:5px 0}
  body:not(.preview) header .eyebrow{font-size:8px;letter-spacing:.08em}
  body:not(.preview) .header-tools{display:flex;flex-direction:column;align-items:flex-end;gap:9px;min-width:0}
- body:not(.preview) .header-socials{gap:8px}
- body:not(.preview) .header-socials .social{width:25px;min-width:25px;height:24px;min-height:24px;padding:3px}
- body:not(.preview) .header-socials .social svg{width:18px;height:18px}
+ body:not(.preview) .header-platform-links{gap:8px}
+ body:not(.preview) .header-platform-links .platform-link{width:25px;min-width:25px;height:24px;min-height:24px;padding:3px}
+ body:not(.preview) .header-platform-links .platform-link svg{width:18px;height:18px}
  body:not(.preview) .dock.floating-menu{position:static;inset:auto;transform:none;display:flex;flex-direction:row;justify-content:center;gap:3px;width:auto;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent;backdrop-filter:none}
  body:not(.preview) .dock.floating-menu button{display:flex;align-items:center;justify-content:center;width:auto;height:42px;padding:9px 12px;border-radius:7px}
  body:not(.preview) .dock.floating-menu svg{display:none}
@@ -208,7 +208,7 @@ header .logo img{display:block;width:100%;height:100%;object-fit:contain}
 }
 
 /* Shared desktop gutters align the brand, hero, feature cards and footer. */
-.social-label{display:none}
+.header-platform-links .platform-link .social-label{display:none}
 .site-footer{flex-shrink:0;padding:12px 18px;color:#756158;font-size:10px;background:#fffdf9}
 @media(min-width:900px){
  body:not(.preview){--page-gutter:max(28px,calc((100vw - 1500px)/2))}
@@ -222,16 +222,30 @@ header .logo img{display:block;width:100%;height:100%;object-fit:contain}
  }
  body:not(.preview) .dock.floating-menu button[aria-selected=true]{border-bottom-color:var(--rose);color:var(--rose)}
  body:not(.preview) .dock.floating-menu button:hover{color:var(--rose)}
- body:not(.preview) .header-socials{display:flex!important;visibility:visible!important;opacity:1!important;gap:12px;min-height:24px}
- body:not(.preview) .header-socials .social{display:flex!important;align-items:center;gap:5px;width:auto;min-width:0;height:24px;min-height:24px;padding:0;color:#945665;background:transparent}
- body:not(.preview) .header-socials .social svg{display:block!important;visibility:visible!important;opacity:1!important;flex-shrink:0;width:18px;height:18px;stroke:#945665;stroke-width:1.7;fill:none}
- body:not(.preview) .header-socials .social-label{display:block;font:10px/1.2 'DM Sans',Arial,sans-serif}
+ body:not(.preview) .header-platform-links{display:flex!important;visibility:visible!important;opacity:1!important;gap:12px;min-height:24px}
+ body:not(.preview) .header-platform-links .platform-link{display:flex!important;align-items:center;gap:5px;width:auto;min-width:0;height:24px;min-height:24px;padding:0;color:#945665;background:transparent}
+ body:not(.preview) .header-platform-links .platform-link svg{display:block!important;visibility:visible!important;opacity:1!important;flex-shrink:0;width:18px;height:18px;stroke:#945665;stroke-width:1.7;fill:none}
+ body:not(.preview) .header-platform-links .platform-link-label{display:block;font:10px/1.2 'DM Sans',Arial,sans-serif}
  body:not(.preview) .events-feature{display:flex;flex-direction:column}
  body:not(.preview) #upcoming-events{flex:1;display:flex;flex-direction:column}
  body:not(.preview) .events-toggle{align-self:flex-end;margin:auto 0 0;padding:18px 0 0;min-height:36px;border:0;border-radius:0;background:transparent;box-shadow:none;text-decoration:underline;text-underline-offset:4px;font-size:12px;text-align:right}
  body:not(.preview) .events-toggle:hover{background:transparent;color:var(--rose)}
 }
 @media(min-width:900px) and (max-width:1100px){
- body:not(.preview) .header-socials{gap:9px}
- body:not(.preview) .header-socials .social-label{font-size:9px}
+ body:not(.preview) .header-platform-links{gap:9px}
+ body:not(.preview) .header-platform-links .platform-link-label{font-size:9px}
+}
+
+/* Explicit sizing avoids inherited span styles and clipping in narrow headers. */
+.header-platform-links{display:flex;flex-shrink:0;overflow:visible;gap:0}
+.header-platform-links .platform-link{display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#945665}
+.header-platform-links .platform-icon{width:20px;height:20px}
+.header-platform-links .platform-link svg{width:18px;height:18px;display:block;visibility:visible;opacity:1}
+@media(max-width:899px){
+ .header-platform-links .platform-link{width:28px;min-width:28px;height:40px;padding:4px}
+ .header-platform-links .platform-link .social-label{display:none!important}
+}
+.preview .header-platform-links .platform-link .social-label{display:none!important}
+@media(min-width:900px){
+ body:not(.preview) .header-platform-links .platform-link .social-label{display:block;white-space:nowrap}
 }
