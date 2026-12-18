@@ -101,7 +101,11 @@ function updateEvents(card,now=new Date()){
     }
     container.append(stack);
     if(entries.length>1){
-      const toggle=text('button',eventsExpanded?'Show featured event ↗':'View all events ('+entries.length+') ↗','events-toggle');
+      const toggle=text('button',eventsExpanded?'Show featured event':'View all events ('+entries.length+')','events-toggle');
+      toggle.append(document.createTextNode(' '));
+      const arrow=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      arrow.setAttribute('class','link-arrow');arrow.setAttribute('width','13');arrow.setAttribute('height','13');arrow.setAttribute('viewBox','0 0 16 16');arrow.setAttribute('fill','none');arrow.setAttribute('stroke','currentColor');arrow.setAttribute('stroke-width','1.4');arrow.setAttribute('stroke-linecap','round');arrow.setAttribute('stroke-linejoin','round');arrow.setAttribute('aria-hidden','true');arrow.setAttribute('focusable','false');
+      const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M4 12 12 4M4 4h8v8');arrow.append(path);toggle.append(arrow);
       toggle.type='button';toggle.setAttribute('aria-expanded',String(eventsExpanded));toggle.setAttribute('aria-controls','event-cards');
       toggle.onclick=()=>{eventsExpanded=!eventsExpanded;updateEvents(config.card);container.querySelector('.events-toggle')?.focus();};
       container.append(toggle);
