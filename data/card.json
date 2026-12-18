@@ -53,17 +53,29 @@
   ],
   "upcoming_event": {
     "visible": true,
-    "name": "DS Grand Bazaar",
-    "date": "2026-12-06",
-    "start_time": "11:00",
-    "end_time": "19:00",
+    "name": "Texas Halal Fest 2026",
+    "date": "2026-12-19",
+    "start_time": "12:00",
+    "end_time": "22:00",
     "timezone": "America/Chicago",
-    "venue": "Frisco Hall Event Center",
-    "address": "5353 Independence Pkwy, Frisco, TX 75035",
-    "booth": "9",
+    "venue": "Oak Point Park – Special Events Field",
+    "address": "2801 E Spring Creek Pkwy, Plano, TX 75074",
+    "booth": "D22",
     "details_url": ""
   },
   "upcoming_events": [
+    {
+      "visible": true,
+      "name": "Texas Halal Fest 2026",
+      "date": "2026-12-19",
+      "start_time": "12:00",
+      "end_time": "22:00",
+      "timezone": "America/Chicago",
+      "venue": "Oak Point Park – Special Events Field",
+      "address": "2801 E Spring Creek Pkwy, Plano, TX 75074",
+      "booth": "D22",
+      "details_url": ""
+    },
     {
       "visible": true,
       "name": "DS Grand Bazaar",
