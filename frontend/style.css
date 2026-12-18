@@ -268,3 +268,45 @@ header .logo img{display:block;width:100%;height:100%;object-fit:contain}
  .etsy-announcement-copy{white-space:normal;text-align:center;padding:0 12px;width:100%;font-size:13px}
  .etsy-announcement-copy+.etsy-announcement-copy{display:none}
 }
+
+/* Header-anchored mobile navigation replaces the floating side rail. */
+.menu-toggle{display:none;color:var(--accent);border:0;background:transparent;padding:5px;width:32px;height:40px;flex-shrink:0;align-items:center;justify-content:center}
+#site-navigation[hidden]{display:none!important}
+.events-group{margin:0 0 28px}
+.events-group-heading{font:500 26px/1.2 'Cormorant Garamond',Georgia,serif;margin:10px 0 16px;color:var(--accent)}
+.events-list{display:grid;gap:18px}
+.events-list .event-card{margin:0}
+.event-copy{min-width:0}
+.event-copy h3{overflow-wrap:anywhere}
+@media(max-width:899px){
+ .header-tools{position:relative;gap:3px}
+ .menu-toggle{display:flex}
+ #site-navigation.dock.floating-menu{position:absolute;top:calc(100% + 10px);right:0;left:auto;transform:none;z-index:60;width:min(220px,calc(100vw - 24px));display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:8px;border:1px solid #decbbc;border-radius:14px;background:#fffaf6;box-shadow:0 10px 28px #503a2526;backdrop-filter:none}
+ #site-navigation.dock.floating-menu button{width:100%;height:44px;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:10px 12px;border-radius:8px;text-align:left}
+ #site-navigation.dock.floating-menu .nav-label{position:static;width:auto;height:auto;clip-path:none;overflow:visible;margin:0;font:13px/1.4 'DM Sans',Arial,sans-serif}
+ #site-navigation.dock.floating-menu svg{width:19px;height:19px;flex-shrink:0}
+ .header-platform-links .platform-link{width:25px;min-width:25px}
+ #events .section-title{padding-bottom:8px}
+ #home .event-card{margin-bottom:0}
+}
+.preview .menu-toggle{display:flex}
+.preview .header-tools{position:relative}
+@media(max-width:400px){
+ .header-brand{gap:5px}
+ header h1{font-size:19px}
+ header button.logo{width:36px;height:46px;flex-shrink:0}
+ header .eyebrow{font-size:6px}
+}
+@media(min-width:900px){
+ body:not(.preview) .menu-toggle{display:none}
+ body:not(.preview) #events{max-width:1200px;margin:0 auto}
+ body:not(.preview) .events-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:not(.preview) .events-list .event-card{padding:22px}
+}
+@media(min-width:900px) and (max-width:1100px){
+ body:not(.preview) header{gap:10px}
+ body:not(.preview) header h1{font-size:21px}
+ body:not(.preview) header button.logo{width:40px;flex-basis:40px}
+ body:not(.preview) .dock.floating-menu button{padding:9px 8px}
+ body:not(.preview) .dock.floating-menu .nav-label{font-size:12px}
+}
