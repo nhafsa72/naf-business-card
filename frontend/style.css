@@ -252,3 +252,19 @@ header .logo img{display:block;width:100%;height:100%;object-fit:contain}
 
 /* Vector arrows inherit the link color without a platform emoji glyph. */
 .link-arrow{display:inline-block;width:13px;height:13px;margin-left:3px;vertical-align:-2px;fill:none;stroke:currentColor;flex-shrink:0;pointer-events:none}
+
+/* Mobile shop announcement is visible immediately after the hero. */
+.etsy-announcement{display:none}
+@media(max-width:899px){
+ .etsy-announcement{display:flex;align-items:center;position:relative;height:72px;margin:12px 0 16px;border:1px solid #ead6ca;border-radius:15px;overflow:hidden;color:var(--accent);background:radial-gradient(ellipse at 90% 10%,#d9bb7d38,transparent 60%),radial-gradient(ellipse at 20% 60%,#f4dce3a3,transparent 70%),#fffdf9}
+ .etsy-announcement-track{display:flex;flex:none;width:max-content;animation:etsy-announcement-scroll 20s linear infinite}
+ .etsy-announcement-copy{display:block;flex:none;white-space:nowrap;padding-right:36px;font-size:14px;font-weight:500;letter-spacing:.015em}
+ .etsy-announcement-divider{padding:0 8px;color:var(--rose)}
+ .etsy-announcement:hover .etsy-announcement-track,.etsy-announcement:focus-visible .etsy-announcement-track{animation-play-state:paused}
+}
+@keyframes etsy-announcement-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){
+ .etsy-announcement-track{animation:none;width:100%}
+ .etsy-announcement-copy{white-space:normal;text-align:center;padding:0 12px;width:100%;font-size:13px}
+ .etsy-announcement-copy+.etsy-announcement-copy{display:none}
+}
