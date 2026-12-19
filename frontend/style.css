@@ -311,3 +311,32 @@ header .logo img{display:block;width:100%;height:100%;object-fit:contain}
  body:not(.preview) .home-cards{grid-template-columns:minmax(0,1fr)}
  body:not(.preview) .etsy-compact-card{margin:0 0 28px}
 }
+
+/* Restrained motion: brief entrances and direct interaction feedback only. */
+@keyframes naf-page-enter{from{opacity:.35}to{opacity:1}}
+@keyframes naf-card-enter{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes naf-menu-enter{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ main>section:not([hidden]){animation:naf-page-enter 220ms ease-out}
+ #home:not([hidden])>.hero{animation:naf-card-enter 340ms cubic-bezier(.2,.7,.3,1) both}
+ #home:not([hidden])>.etsy-compact-card{animation:naf-card-enter 340ms cubic-bezier(.2,.7,.3,1) 55ms both}
+ #home:not([hidden])>.home-cards{animation:naf-card-enter 340ms cubic-bezier(.2,.7,.3,1) 110ms both}
+ .menu-toggle,.platform-link,.brand-home,.event-actions a,.etsy-shop-button,.actions a,.contact-social-button,.email-button{
+ transition:background-color 160ms ease,color 160ms ease,box-shadow 180ms ease,transform 160ms ease
+ }
+ .dock.floating-menu button{transition:background-color 160ms ease,color 160ms ease,border-color 180ms ease}
+ .event-actions a:active,.etsy-shop-button:active,.actions a:active,.contact-social-button:active,.email-button:active{transform:scale(.985)}
+ @media(max-width:899px){
+  #site-navigation:not([hidden]){animation:naf-menu-enter 180ms cubic-bezier(.2,.7,.3,1)}
+ }
+ @media(hover:hover) and (pointer:fine){
+  .event-actions a:hover,.etsy-shop-button:hover,.actions a:hover,.contact-social-button:hover,.email-button:hover{transform:translateY(-1px);box-shadow:0 4px 12px #70552c12}
+  .header-platform-links .platform-link:hover{transform:translateY(-1px)}
+  .products .product{overflow:hidden}
+  .products .product img{transition:transform 260ms ease-out}
+  .products .product:hover img{transform:scale(1.025)}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .shell *,.shell *::before,.shell *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
