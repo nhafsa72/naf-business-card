@@ -15,14 +15,14 @@ function closeMenu(returnFocus=false){
 }
 function openMenu(){
  $('site-navigation').hidden=false;$('menu-toggle').setAttribute('aria-expanded','true');$('menu-toggle').setAttribute('aria-label','Close navigation menu');
- document.querySelectorAll('[role=tab]').forEach(b=>b.tabIndex=0);
+ document.querySelectorAll('#site-navigation [role=tab]').forEach(b=>b.tabIndex=0);
  $('tab-'+activeTab).focus();
 }
 function setTab(id,focus=false){
  if(!$('tab-'+id))return;
  if(id!==activeTab){const kind={collection:'collection',info:'order_info','contact-us':'contact_page'}[id];if(kind)event(kind);}
- activeTab=id;document.querySelectorAll('[role=tabpanel]').forEach(p=>p.hidden=p.id!==id);
- document.querySelectorAll('[role=tab]').forEach(b=>{b.setAttribute('aria-selected',String(b.dataset.tab===id));b.tabIndex=b.dataset.tab===id?0:-1});
+ activeTab=id;document.querySelectorAll('main>section[role=tabpanel]').forEach(p=>p.hidden=p.id!==id);
+ document.querySelectorAll('#site-navigation [role=tab]').forEach(b=>{b.setAttribute('aria-selected',String(b.dataset.tab===id));b.tabIndex=b.dataset.tab===id?0:-1});
  $('content').scrollTop=0;
  const wasOpen=$('menu-toggle').getAttribute('aria-expanded')==='true';closeMenu();
  if(focus&&desktopNavigation())$('tab-'+id).focus();
@@ -34,7 +34,7 @@ $('menu-toggle').addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preven
 document.addEventListener('pointerdown',e=>{if(!$('site-navigation').contains(e.target)&&!$('menu-toggle').contains(e.target))closeMenu();});
 document.addEventListener('focusin',e=>{if(!$('site-navigation').contains(e.target)&&!$('menu-toggle').contains(e.target))closeMenu();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('menu-toggle').getAttribute('aria-expanded')==='true'){e.preventDefault();closeMenu(true);}});
-document.querySelectorAll('[role=tab]').forEach(b=>b.addEventListener('keydown',e=>{
+document.querySelectorAll('#site-navigation [role=tab]').forEach(b=>b.addEventListener('keydown',e=>{
  const tabs=['home','events','collection','info','contact-us'];let i=tabs.indexOf(b.dataset.tab);
  if(['ArrowRight','ArrowLeft','ArrowDown','ArrowUp','Home','End'].includes(e.key)){
  e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(['ArrowRight','ArrowDown'].includes(e.key)?1:tabs.length-1))%tabs.length;
@@ -168,21 +168,7 @@ function draw(args){$('copyright-year').textContent=new Date().getFullYear();con
   updateEvents(d);
   const socials=$('header-platform-links');socials.replaceChildren();let instagram='https://www.instagram.com/nafbynafees/';headerSocialLinks(d.links).forEach(row=>{if(!safeUrl(row.url))return;const key=row.url.includes('instagram.com')?'instagram':row.url.includes('tiktok.com')?'tiktok':new URL(row.url).hostname.replace(/^www\./,'')==='facebook.com'?'facebook':'other';if(key==='instagram')instagram=row.url;const a=anchor('',row.url,'platform-link');a.setAttribute('aria-label',row.label);a.title=row.label;const span=document.createElement('span');span.className='platform-icon';span.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">'+icons[key]+'</svg>';a.append(span,text('span',row.label,'social-label'));socials.append(a);});
   $('etsy-shop').href='https://nafbynafees.etsy.com';$('etsy-shop').onclick=()=>event('product');$('order').href=instagram;$('order').onclick=()=>event('social');$('contact').href='data:text/vcard;base64,'+args.vcard;$('contact').onclick=()=>event('contact');
-  const grid=$('products');grid.replaceChildren();
-  const collectionPhotos=[
-    {src:'collection/gold-bangles.jpg',alt:'Gold-tone bangles with hanging charms'},
-    {src:'collection/silver-bangles.jpg',alt:'Silver-tone bangles with hanging charms'},
-    {src:'collection/red-pearl-bangles.jpg',alt:'Red bangles with pearl-style accents'}
-  ];
-  collectionPhotos.forEach(photo=>{const figure=document.createElement('figure');figure.className='product collection-photo';const img=document.createElement('img');img.src=photo.src;img.alt=photo.alt;img.loading='lazy';img.width=426;img.height=640;figure.append(img);grid.append(figure);});
-  const products=(d.products||[]).filter(p=>p.visible);products.forEach(p=>{
-    const item=anchor('',safeUrl(p.url)||instagram,'product','product');
-    item.setAttribute('aria-label',[p.name,p.price,p.status,p.details].filter(Boolean).join(' · '));
-    item.title=p.name;
-    if(p.image){const img=document.createElement('img');img.src=p.image;img.alt=p.name;img.loading='lazy';item.append(img);}
-    else item.append(text('div',p.name||'NAF','no-photo'));
-    grid.append(item);
-  });if(!products.length&&!collectionPhotos.length){const empty=text('div','Discover the latest bangles, jhumkas, henna, and accessories on our social platforms.','empty');empty.append(anchor('Browse on Instagram',instagram,''));grid.append(empty);}
+  renderCollection();
   $('steps').replaceChildren(...(d.order_steps||[]).map(s=>text('li',s)));const delivery=$('delivery'),policies=$('policies');delivery.replaceChildren();policies.replaceChildren();Object.entries(d.delivery||{}).forEach(([key,value])=>{if(!value)return;const p=document.createElement('p');const names={area:'Where we deliver',pickup:'Pickup',processing:'When we ship',payment:'Payment options',returns:'Returns'};p.append(text('strong',names[key]||key),document.createTextNode(value));(key==='payment'||key==='returns'?policies:delivery).append(p);});const faqs=$('faqs');faqs.replaceChildren();(d.faqs||[]).forEach(f=>{const details=document.createElement('details');details.append(text('summary',f.question),text('div',f.answer,'detail-body'));faqs.append(details);});
   renderContact(d);
   $('qr').hidden=!args.qr;if(args.qr)$('qr').src=args.qr;$('qr-note').textContent=args.qr?'Scan to open our digital card.':'QR sharing becomes available after the published card URL is set.';$('qr-download').hidden=!args.qr;if(args.qr)$('qr-download').href=args.qr;$('qr-download').onclick=()=>event('qr');$('copy').disabled=!d.public_url;
@@ -197,7 +183,7 @@ function syncViewport(){
  closeMenu();menu.hidden=!desktop;menu.setAttribute('aria-orientation',desktop?'horizontal':'vertical');
  if(desktop){header.insertBefore(menu,tools);tools.append(actions);}
  else{tools.append(menu);document.querySelector('.shell').append(actions);}
- document.querySelectorAll('[role=tab]').forEach(b=>b.tabIndex=b.dataset.tab===activeTab?0:-1);
+ document.querySelectorAll('#site-navigation [role=tab]').forEach(b=>b.tabIndex=b.dataset.tab===activeTab?0:-1);
  send('streamlit:setFrameHeight',{height:config?.preview?610:window.innerHeight});
 }
 window.addEventListener('resize',syncViewport);
@@ -218,4 +204,112 @@ function withEtsy(links=[]){
  const rows=withFacebook(links).filter(row=>{try{const host=new URL(row.url).hostname;return host!=='etsy.com'&&!host.endsWith('.etsy.com');}catch{return true;}});
  rows.push({label:'Etsy shop',url:'https://nafbynafees.etsy.com',visible:true});
  return rows;
+}
+
+let activeCategory='jhumkas';
+const collectionPhotos=[
+  {
+    "src": "collection/jhumkas/jhumka-01.jpg",
+    "alt": "Red and green chandbali earrings"
+  },
+  {
+    "src": "collection/jhumkas/jhumka-02.jpg",
+    "alt": "Blush pink chandbali earrings"
+  },
+  {
+    "src": "collection/jhumkas/jhumka-03.jpg",
+    "alt": "Black and gold chandbali earrings"
+  },
+  {
+    "src": "collection/jhumkas/jhumka-04.jpg",
+    "alt": "Red and gold chandbali earrings"
+  },
+  {
+    "src": "collection/jhumkas/jhumka-05.jpg",
+    "alt": "Green and gold chandbali earrings"
+  },
+  {
+    "src": "collection/jhumkas/jhumka-06.jpg",
+    "alt": "Blue and gold chandbali earrings"
+  },
+  {
+    "src": "collection/jhumkas/jhumka-07.jpg",
+    "alt": "Bright red chandbali earrings"
+  },
+  {
+    "src": "collection/jhumkas/jhumka-08.jpg",
+    "alt": "Honey gold chandbali earrings"
+  },
+  {
+    "src": "collection/jhumkas/jhumka-09.jpg",
+    "alt": "Silver-tone chandbali earrings with white beads"
+  },
+  {
+    "src": "collection/jhumkas/jhumka-10.jpg",
+    "alt": "Gold-tone chandbali earrings with white beads"
+  },
+  {
+    "src": "collection/jhumkas/jhumka-11.jpg",
+    "alt": "Multicolor beaded jhumka earrings"
+  },
+  {
+    "src": "collection/jhumkas/jhumka-12.jpg",
+    "alt": "Red floral jhumka earrings"
+  },
+  {
+    "src": "collection/jhumkas/jhumka-13.jpg",
+    "alt": "Red classic jhumka earrings"
+  },
+  {
+    "src": "collection/jhumkas/jhumka-14.jpg",
+    "alt": "Silver-tone floral jhumka earrings with clear beads"
+  },
+  {
+    "src": "collection/jhumkas/jhumka-15.jpg",
+    "alt": "Gold-tone floral jhumka earrings with champagne beads"
+  },
+  {
+    "src": "collection/jhumkas/jhumka-16.jpg",
+    "alt": "Gold-tone jhumka earrings with blush beads"
+  },
+  {
+    "src": "collection/jhumkas/jhumka-17.jpg",
+    "alt": "Silver-tone jhumka earrings with black beads"
+  },
+  {
+    "src": "collection/jhumkas/jhumka-18.jpg",
+    "alt": "Silver-tone jhumka earrings with green beads"
+  },
+  {
+    "src": "collection/jhumkas/jhumka-19.jpg",
+    "alt": "Silver-tone jhumka earrings with clear beads"
+  },
+  {
+    "src": "collection/jhumkas/jhumka-20.jpg",
+    "alt": "Silver-tone jhumka earrings with light green beads"
+  }
+];
+function selectCategory(id,focus=false){
+ if(!$('category-'+id))return;
+ activeCategory=id;
+ document.querySelectorAll('.collection-tabs [role=tab]').forEach(button=>{const selected=button.dataset.category===id;button.setAttribute('aria-selected',String(selected));button.tabIndex=selected?0:-1;});
+ document.querySelectorAll('.collection-panel').forEach(panel=>panel.hidden=panel.id!=='collection-'+id);
+ if(focus)$('category-'+id).focus();
+}
+document.querySelectorAll('[data-category]').forEach(button=>{
+ button.addEventListener('click',()=>selectCategory(button.dataset.category));
+ button.addEventListener('keydown',e=>{
+  const categories=['jhumkas','chooriyan','bracelets','henna'],i=categories.indexOf(button.dataset.category);
+  if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){
+   e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?categories.length-1:(i+(e.key==='ArrowRight'?1:categories.length-1))%categories.length;selectCategory(categories[next],true);
+  }
+ });
+});
+function renderCollection(){
+ const grid=$('products');grid.replaceChildren();
+ collectionPhotos.forEach((photo,i)=>{
+  const tile=text('a','','product collection-photo');tile.href=photo.src;tile.target='_blank';tile.rel='noopener noreferrer';tile.setAttribute('aria-label',photo.alt+' — open full photo');tile.addEventListener('click',()=>event('product'));
+  const img=document.createElement('img');img.src=photo.src;img.alt=photo.alt;img.width=720;img.height=960;img.loading=i<6?'eager':'lazy';img.decoding='async';tile.append(img);grid.append(tile);
+ });
+ selectCategory(activeCategory);
 }
