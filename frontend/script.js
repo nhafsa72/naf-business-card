@@ -370,13 +370,84 @@ document.querySelectorAll('[data-category]').forEach(button=>{
   }
  });
 });
+const chooriyanPhotos=[
+  {
+    "src": "collection/chooriyan/chooriyan-01.jpg",
+    "alt": "Green and gold textured chooriyan",
+    "inStock": true
+  },
+  {
+    "src": "collection/chooriyan/chooriyan-02.jpg",
+    "alt": "Red and gold textured chooriyan",
+    "inStock": true
+  },
+  {
+    "src": "collection/chooriyan/chooriyan-03.jpg",
+    "alt": "Multicolor chooriyan with white bead details",
+    "inStock": true
+  },
+  {
+    "src": "collection/chooriyan/chooriyan-04.jpg",
+    "alt": "Multicolor chooriyan with hanging charms",
+    "inStock": true
+  },
+  {
+    "src": "collection/chooriyan/chooriyan-05.jpg",
+    "alt": "Gold-tone textured chooriyan",
+    "inStock": true
+  },
+  {
+    "src": "collection/chooriyan/chooriyan-06.jpg",
+    "alt": "Silver-tone patterned chooriyan with multicolor accents",
+    "inStock": true
+  },
+  {
+    "src": "collection/chooriyan/chooriyan-07.jpg",
+    "alt": "Antique gold-tone embossed chooriyan",
+    "inStock": true
+  },
+  {
+    "src": "collection/chooriyan/chooriyan-08.jpg",
+    "alt": "Silver-tone chooriyan with bead clusters",
+    "inStock": true
+  },
+  {
+    "src": "collection/chooriyan/chooriyan-09.jpg",
+    "alt": "Antique gold-tone patterned chooriyan",
+    "inStock": true
+  },
+  {
+    "src": "collection/chooriyan/chooriyan-10.jpg",
+    "alt": "Light blue chooriyan with gold accents",
+    "inStock": true
+  },
+  {
+    "src": "collection/chooriyan/chooriyan-11.jpg",
+    "alt": "Blue chooriyan with gold accents",
+    "inStock": true
+  },
+  {
+    "src": "collection/chooriyan/chooriyan-12.jpg",
+    "alt": "Copper-tone chooriyan with gold accents",
+    "inStock": true
+  },
+  {
+    "src": "collection/chooriyan/chooriyan-13.jpg",
+    "alt": "Iridescent chooriyan with patterned outer bangles",
+    "inStock": true
+  }
+];
 function renderCollection(){
- const grid=$('products');grid.replaceChildren();
- collectionPhotos.forEach((photo,i)=>{
+ renderPhotoGrid('products',collectionPhotos);
+ renderPhotoGrid('chooriyan-products',chooriyanPhotos);
+ selectCategory(activeCategory);
+}
+function renderPhotoGrid(id,photos){
+ const grid=$(id);grid.replaceChildren();
+ photos.forEach((photo,i)=>{
   const tile=text('a','','product collection-photo');tile.href=photo.src;tile.setAttribute('aria-label',photo.alt+' - '+stockLabel(photo)+' - open full photo');tile.addEventListener('click',e=>{e.preventDefault();event('product');openCollectionPhoto(photo,tile);});
   const img=document.createElement('img');img.src=photo.src;img.alt=photo.alt;img.width=720;img.height=960;img.loading=i<6?'eager':'lazy';img.decoding='async';tile.append(img,text('span',stockLabel(photo),'stock-label'+(photo.inStock?'':' is-out')));grid.append(tile);
  });
- selectCategory(activeCategory);
 }
 
 function stockLabel(photo){return photo.inStock?'In stock':'Out of stock';}
