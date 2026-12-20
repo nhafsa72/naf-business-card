@@ -438,6 +438,7 @@ const chooriyanPhotos=[
   }
 ];
 function renderCollection(){
+ initHomeCollection();
  renderPhotoGrid('products',collectionPhotos);
  renderPhotoGrid('chooriyan-products',chooriyanPhotos);
  selectCategory(activeCategory);
@@ -462,3 +463,30 @@ function openCollectionPhoto(photo,opener){
 $('photo-viewer-close').addEventListener('click',()=>$('photo-viewer').close());
 $('photo-viewer').addEventListener('click',e=>{if(e.target===$('photo-viewer'))$('photo-viewer').close();});
 $('photo-viewer').addEventListener('close',()=>{if(photoOpener?.isConnected)photoOpener.focus();});
+
+let homeCollectionPhotos=null,homeCollectionIndex=0,homeCollectionMoving=false;
+function homeCollectionImage(photo){
+ const tile=document.createElement('span');tile.className='home-collection-photo';
+ const img=document.createElement('img');img.src=photo.src;img.alt='';img.width=720;img.height=960;img.decoding='async';tile.append(img);return tile;
+}
+function initHomeCollection(){
+ if(homeCollectionPhotos)return;
+ homeCollectionPhotos=[...collectionPhotos,...chooriyanPhotos];
+ for(let i=homeCollectionPhotos.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[homeCollectionPhotos[i],homeCollectionPhotos[j]]=[homeCollectionPhotos[j],homeCollectionPhotos[i]];}
+ const track=$('home-collection-track');
+ homeCollectionPhotos.slice(0,5).forEach(p=>track.append(homeCollectionImage(p)));
+ homeCollectionIndex=5;
+}
+function rollHomeCollection(){
+ const track=$('home-collection-track'),card=$('home-collection-card');
+ if(!homeCollectionPhotos||homeCollectionMoving||activeTab!=='home'||document.hidden||$('photo-viewer').open||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(card.matches(':hover')||card.contains(document.activeElement))return;
+ const step=track.firstElementChild.getBoundingClientRect().width+8;
+ if(!step)return;
+ homeCollectionMoving=true;
+ track.prepend(homeCollectionImage(homeCollectionPhotos[homeCollectionIndex%homeCollectionPhotos.length]));homeCollectionIndex++;
+ const movement=track.animate([{transform:'translateX(-'+step+'px)'},{transform:'translateX(0)'}],{duration:280,easing:'cubic-bezier(.2,.7,.3,1)'});
+ movement.finished.then(()=>{track.lastElementChild.remove();homeCollectionMoving=false;}).catch(()=>{homeCollectionMoving=false;});
+}
+$('home-collection-card').addEventListener('click',()=>{selectCategory('jhumkas');setTab('collection');});
+setInterval(rollHomeCollection,500);

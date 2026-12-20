@@ -372,3 +372,13 @@ header .logo img{display:block;width:100%;height:100%;object-fit:contain}
 .photo-viewer .stock-label{bottom:20px;font-size:13px;padding:10px 18px}
 .photo-viewer-close{position:absolute;top:10px;right:14px;min-width:40px;min-height:40px;border:1px solid #ffffff50;border-radius:50%;background:#fff8f0;color:#4c3b32;font:28px/1 Arial,sans-serif;cursor:pointer;pointer-events:auto}
 @media(min-width:900px){.collection-photo .stock-label{font-size:12px;padding:7px 13px}}
+
+/* Five-photo collection preview, moving one position from left to right. */
+.home-collection-card{display:block;width:100%;max-width:1160px;margin:16px auto 0;padding:16px;border:1px solid #e4d1c3;border-radius:16px;background:linear-gradient(120deg,#fff9f5,#f8eeeb);color:var(--ink);text-align:left;overflow:hidden}
+.home-collection-heading{display:block;margin:0 0 12px;font:500 27px/1.15 'Cormorant Garamond',Georgia,serif}
+.home-collection-window{display:block;width:100%;overflow:hidden;border-radius:9px}
+.home-collection-track{display:flex;gap:8px;width:100%;will-change:transform}
+.home-collection-photo{display:block;flex:0 0 calc((100% - 32px)/5);min-width:0;aspect-ratio:1;overflow:hidden;border-radius:7px;background:#f0e6de}
+.home-collection-photo img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.home-collection-card:hover{border-color:#c9ac86}
+@media(max-width:350px){.home-collection-card{padding:12px}.home-collection-heading{font-size:24px}}
