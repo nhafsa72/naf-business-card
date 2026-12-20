@@ -484,9 +484,12 @@ function rollHomeCollection(){
  const step=track.firstElementChild.getBoundingClientRect().width+8;
  if(!step)return;
  homeCollectionMoving=true;
- track.prepend(homeCollectionImage(homeCollectionPhotos[homeCollectionIndex%homeCollectionPhotos.length]));homeCollectionIndex++;
- const movement=track.animate([{transform:'translateX(-'+step+'px)'},{transform:'translateX(0)'}],{duration:280,easing:'cubic-bezier(.2,.7,.3,1)'});
- movement.finished.then(()=>{track.lastElementChild.remove();homeCollectionMoving=false;}).catch(()=>{homeCollectionMoving=false;});
+ const outgoing=track.firstElementChild;
+ track.append(homeCollectionImage(homeCollectionPhotos[homeCollectionIndex%homeCollectionPhotos.length]));homeCollectionIndex++;
+ const timing={duration:650,easing:'cubic-bezier(.22,.61,.36,1)'};
+ const fade=outgoing.animate([{opacity:1},{opacity:0}],timing);
+ const movement=track.animate([{transform:'translateX(0)'},{transform:'translateX(-'+step+'px)'}],timing);
+ movement.finished.then(()=>{outgoing.remove();fade.cancel();homeCollectionMoving=false;}).catch(()=>{fade.cancel();if(track.children.length>5)track.lastElementChild.remove();homeCollectionMoving=false;});
 }
 $('home-collection-card').addEventListener('click',()=>{selectCategory('jhumkas');setTab('collection');});
-setInterval(rollHomeCollection,500);
+setInterval(rollHomeCollection,1500);
