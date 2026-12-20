@@ -358,3 +358,17 @@ header .logo img{display:block;width:100%;height:100%;object-fit:contain}
 @media(max-width:350px){.collection-tabs button{font-size:10px}.collection-welcome{padding:28px 16px}}
 @media(min-width:900px){.collection-tabs button{font-size:14px}.collection-note{font-size:14px}.collection-welcome{padding:48px 32px}}
 @media(prefers-reduced-motion:no-preference){.collection-panel:not([hidden]){animation:naf-page-enter 180ms ease-out}.collection-tabs button{transition:color 160ms ease,border-color 160ms ease}}
+
+/* Availability remains visible in the gallery and enlarged photo. */
+.collection-panel .collection-photo{position:relative}
+.stock-label{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;justify-content:center;gap:5px;max-width:calc(100% - 12px);padding:5px 10px;border:1px solid #d7e0d2;border-radius:999px;background:#f5faf1f2;color:#365039;font:500 10px/1.2 'DM Sans',Arial,sans-serif;white-space:nowrap;box-shadow:0 2px 8px #30271b12;pointer-events:none}
+.stock-label::before{content:'';width:5px;height:5px;border-radius:50%;background:#638761;flex:none}
+.stock-label.is-out{color:#76544f;background:#fff4eff5;border-color:#e9d5cb}
+.stock-label.is-out::before{background:#ad7970}
+.photo-viewer{border:0;padding:0;background:transparent;max-width:100vw;max-height:100dvh;width:100%;height:100%;margin:auto;color:var(--ink)}
+.photo-viewer::backdrop{background:#231c19d9}
+.photo-viewer-content{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:52px 16px 64px;box-sizing:border-box;pointer-events:none}
+.photo-viewer-content img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:8px;pointer-events:auto}
+.photo-viewer .stock-label{bottom:20px;font-size:13px;padding:10px 18px}
+.photo-viewer-close{position:absolute;top:10px;right:14px;min-width:40px;min-height:40px;border:1px solid #ffffff50;border-radius:50%;background:#fff8f0;color:#4c3b32;font:28px/1 Arial,sans-serif;cursor:pointer;pointer-events:auto}
+@media(min-width:900px){.collection-photo .stock-label{font-size:12px;padding:7px 13px}}

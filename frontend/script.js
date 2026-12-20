@@ -210,120 +210,149 @@ let activeCategory='jhumkas';
 const collectionPhotos=[
   {
     "src": "collection/jhumkas/jhumka-01.jpg",
-    "alt": "Red and green chandbali earrings"
+    "alt": "Red and green chandbali earrings",
+    "inStock": true
   },
   {
     "src": "collection/jhumkas/jhumka-02.jpg",
-    "alt": "Blush pink chandbali earrings"
+    "alt": "Blush pink chandbali earrings",
+    "inStock": true
   },
   {
     "src": "collection/jhumkas/jhumka-03.jpg",
-    "alt": "Black and gold chandbali earrings"
+    "alt": "Black and gold chandbali earrings",
+    "inStock": true
   },
   {
     "src": "collection/jhumkas/jhumka-04.jpg",
-    "alt": "Red and gold chandbali earrings"
+    "alt": "Red and gold chandbali earrings",
+    "inStock": true
   },
   {
     "src": "collection/jhumkas/jhumka-05.jpg",
-    "alt": "Green and gold chandbali earrings"
+    "alt": "Green and gold chandbali earrings",
+    "inStock": true
   },
   {
     "src": "collection/jhumkas/jhumka-06.jpg",
-    "alt": "Blue and gold chandbali earrings"
+    "alt": "Blue and gold chandbali earrings",
+    "inStock": true
   },
   {
     "src": "collection/jhumkas/jhumka-07.jpg",
-    "alt": "Bright red chandbali earrings"
+    "alt": "Bright red chandbali earrings",
+    "inStock": true
   },
   {
     "src": "collection/jhumkas/jhumka-08.jpg",
-    "alt": "Honey gold chandbali earrings"
+    "alt": "Honey gold chandbali earrings",
+    "inStock": true
   },
   {
     "src": "collection/jhumkas/jhumka-09.jpg",
-    "alt": "Silver-tone chandbali earrings with white beads"
+    "alt": "Silver-tone chandbali earrings with white beads",
+    "inStock": true
   },
   {
     "src": "collection/jhumkas/jhumka-10.jpg",
-    "alt": "Gold-tone chandbali earrings with white beads"
+    "alt": "Gold-tone chandbali earrings with white beads",
+    "inStock": true
   },
   {
     "src": "collection/jhumkas/jhumka-11.jpg",
-    "alt": "Multicolor beaded jhumka earrings"
+    "alt": "Multicolor beaded jhumka earrings",
+    "inStock": true
   },
   {
     "src": "collection/jhumkas/jhumka-12.jpg",
-    "alt": "Red floral jhumka earrings"
+    "alt": "Red floral jhumka earrings",
+    "inStock": true
   },
   {
     "src": "collection/jhumkas/jhumka-13.jpg",
-    "alt": "Red classic jhumka earrings"
+    "alt": "Red classic jhumka earrings",
+    "inStock": true
   },
   {
     "src": "collection/jhumkas/jhumka-14.jpg",
-    "alt": "Silver-tone floral jhumka earrings with clear beads"
+    "alt": "Silver-tone floral jhumka earrings with clear beads",
+    "inStock": true
   },
   {
     "src": "collection/jhumkas/jhumka-15.jpg",
-    "alt": "Gold-tone floral jhumka earrings with champagne beads"
+    "alt": "Gold-tone floral jhumka earrings with champagne beads",
+    "inStock": true
   },
   {
     "src": "collection/jhumkas/jhumka-16.jpg",
-    "alt": "Gold-tone jhumka earrings with blush beads"
+    "alt": "Gold-tone jhumka earrings with blush beads",
+    "inStock": true
   },
   {
     "src": "collection/jhumkas/jhumka-17.jpg",
-    "alt": "Silver-tone jhumka earrings with black beads"
+    "alt": "Silver-tone jhumka earrings with black beads",
+    "inStock": true
   },
   {
     "src": "collection/jhumkas/jhumka-18.jpg",
-    "alt": "Silver-tone jhumka earrings with green beads"
+    "alt": "Silver-tone jhumka earrings with green beads",
+    "inStock": true
   },
   {
     "src": "collection/jhumkas/jhumka-19.jpg",
-    "alt": "Silver-tone jhumka earrings with clear beads"
+    "alt": "Silver-tone jhumka earrings with clear beads",
+    "inStock": true
   },
   {
     "src": "collection/jhumkas/jhumka-20.jpg",
-    "alt": "Silver-tone jhumka earrings with light green beads"
+    "alt": "Silver-tone jhumka earrings with light green beads",
+    "inStock": true
   },
-{
-  "src": "collection/jhumkas/jhumka-21.jpg",
-  "alt": "Gold-tone jhumka earrings with red beads"
-},
-{
-  "src": "collection/jhumkas/jhumka-22.jpg",
-  "alt": "Silver-tone jhumka earrings with clear beads"
-},
-{
-  "src": "collection/jhumkas/jhumka-23.jpg",
-  "alt": "Gold-tone jhumka earrings with champagne beads"
-},
-{
-  "src": "collection/jhumkas/jhumka-24.jpg",
-  "alt": "Silver-tone jhumka earrings with blush pink beads"
-},
-{
-  "src": "collection/jhumkas/jhumka-25.jpg",
-  "alt": "Gold-tone jhumka earrings with royal blue beads"
-},
-{
-  "src": "collection/jhumkas/jhumka-26.jpg",
-  "alt": "Silver-tone jhumka earrings with bright red beads"
-},
-{
-  "src": "collection/jhumkas/jhumka-27.jpg",
-  "alt": "Gold-tone jhumka earrings with white pearl-style beads"
-},
-{
-  "src": "collection/jhumkas/jhumka-28.jpg",
-  "alt": "Silver-tone jhumka earrings with ruby red beads"
-},
-{
-  "src": "collection/jhumkas/jhumka-29.jpg",
-  "alt": "Gold-tone jhumka earrings with multicolor beads"
-}
+  {
+    "src": "collection/jhumkas/jhumka-21.jpg",
+    "alt": "Gold-tone jhumka earrings with red beads",
+    "inStock": true
+  },
+  {
+    "src": "collection/jhumkas/jhumka-22.jpg",
+    "alt": "Silver-tone jhumka earrings with clear beads",
+    "inStock": true
+  },
+  {
+    "src": "collection/jhumkas/jhumka-23.jpg",
+    "alt": "Gold-tone jhumka earrings with champagne beads",
+    "inStock": true
+  },
+  {
+    "src": "collection/jhumkas/jhumka-24.jpg",
+    "alt": "Silver-tone jhumka earrings with blush pink beads",
+    "inStock": true
+  },
+  {
+    "src": "collection/jhumkas/jhumka-25.jpg",
+    "alt": "Gold-tone jhumka earrings with royal blue beads",
+    "inStock": true
+  },
+  {
+    "src": "collection/jhumkas/jhumka-26.jpg",
+    "alt": "Silver-tone jhumka earrings with bright red beads",
+    "inStock": true
+  },
+  {
+    "src": "collection/jhumkas/jhumka-27.jpg",
+    "alt": "Gold-tone jhumka earrings with white pearl-style beads",
+    "inStock": true
+  },
+  {
+    "src": "collection/jhumkas/jhumka-28.jpg",
+    "alt": "Silver-tone jhumka earrings with ruby red beads",
+    "inStock": true
+  },
+  {
+    "src": "collection/jhumkas/jhumka-29.jpg",
+    "alt": "Gold-tone jhumka earrings with multicolor beads",
+    "inStock": true
+  }
 ];
 function selectCategory(id,focus=false){
  if(!$('category-'+id))return;
@@ -344,8 +373,21 @@ document.querySelectorAll('[data-category]').forEach(button=>{
 function renderCollection(){
  const grid=$('products');grid.replaceChildren();
  collectionPhotos.forEach((photo,i)=>{
-  const tile=text('a','','product collection-photo');tile.href=photo.src;tile.target='_blank';tile.rel='noopener noreferrer';tile.setAttribute('aria-label',photo.alt+' — open full photo');tile.addEventListener('click',()=>event('product'));
-  const img=document.createElement('img');img.src=photo.src;img.alt=photo.alt;img.width=720;img.height=960;img.loading=i<6?'eager':'lazy';img.decoding='async';tile.append(img);grid.append(tile);
+  const tile=text('a','','product collection-photo');tile.href=photo.src;tile.setAttribute('aria-label',photo.alt+' - '+stockLabel(photo)+' - open full photo');tile.addEventListener('click',e=>{e.preventDefault();event('product');openCollectionPhoto(photo,tile);});
+  const img=document.createElement('img');img.src=photo.src;img.alt=photo.alt;img.width=720;img.height=960;img.loading=i<6?'eager':'lazy';img.decoding='async';tile.append(img,text('span',stockLabel(photo),'stock-label'+(photo.inStock?'':' is-out')));grid.append(tile);
  });
  selectCategory(activeCategory);
 }
+
+function stockLabel(photo){return photo.inStock?'In stock':'Out of stock';}
+let photoOpener=null;
+function openCollectionPhoto(photo,opener){
+ const dialog=$('photo-viewer'),image=$('photo-viewer-image'),badge=$('photo-viewer-stock');
+ photoOpener=opener;image.src=photo.src;image.alt=photo.alt;
+ badge.textContent=stockLabel(photo);badge.classList.toggle('is-out',!photo.inStock);
+ dialog.setAttribute('aria-label',photo.alt+' - '+stockLabel(photo));
+ dialog.showModal();
+}
+$('photo-viewer-close').addEventListener('click',()=>$('photo-viewer').close());
+$('photo-viewer').addEventListener('click',e=>{if(e.target===$('photo-viewer'))$('photo-viewer').close();});
+$('photo-viewer').addEventListener('close',()=>{if(photoOpener?.isConnected)photoOpener.focus();});
