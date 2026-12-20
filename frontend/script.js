@@ -287,7 +287,43 @@ const collectionPhotos=[
   {
     "src": "collection/jhumkas/jhumka-20.jpg",
     "alt": "Silver-tone jhumka earrings with light green beads"
-  }
+  },
+{
+  "src": "collection/jhumkas/jhumka-21.jpg",
+  "alt": "Gold-tone jhumka earrings with red beads"
+},
+{
+  "src": "collection/jhumkas/jhumka-22.jpg",
+  "alt": "Silver-tone jhumka earrings with clear beads"
+},
+{
+  "src": "collection/jhumkas/jhumka-23.jpg",
+  "alt": "Gold-tone jhumka earrings with champagne beads"
+},
+{
+  "src": "collection/jhumkas/jhumka-24.jpg",
+  "alt": "Silver-tone jhumka earrings with blush pink beads"
+},
+{
+  "src": "collection/jhumkas/jhumka-25.jpg",
+  "alt": "Gold-tone jhumka earrings with royal blue beads"
+},
+{
+  "src": "collection/jhumkas/jhumka-26.jpg",
+  "alt": "Silver-tone jhumka earrings with bright red beads"
+},
+{
+  "src": "collection/jhumkas/jhumka-27.jpg",
+  "alt": "Gold-tone jhumka earrings with white pearl-style beads"
+},
+{
+  "src": "collection/jhumkas/jhumka-28.jpg",
+  "alt": "Silver-tone jhumka earrings with ruby red beads"
+},
+{
+  "src": "collection/jhumkas/jhumka-29.jpg",
+  "alt": "Gold-tone jhumka earrings with multicolor beads"
+}
 ];
 function selectCategory(id,focus=false){
  if(!$('category-'+id))return;
