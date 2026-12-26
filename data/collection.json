@@ -29,9 +29,9 @@
       "name": "Red and green chandbali earrings",
       "src": "collection/jhumkas/jhumka-01.jpg",
       "alt": "Red and green chandbali earrings",
-      "inStock": false,
+      "inStock": true,
       "visible": true,
-      "stockOnHand": 0,
+      "stockOnHand": 1,
       "material": "",
       "sizes": [],
       "details": ""
