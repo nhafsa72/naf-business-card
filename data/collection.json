@@ -385,7 +385,7 @@
         "2.6",
         "2.8"
       ],
-      "details": ""
+      "details": "12 count"
     },
     {
       "id": "chooriyan-02",
@@ -395,9 +395,13 @@
       "alt": "Red and gold textured chooriyan",
       "inStock": true,
       "visible": true,
-      "material": "",
-      "sizes": [],
-      "details": ""
+      "material": "Metal",
+      "sizes": [
+        "2.4",
+        "2.6",
+        "2.8"
+      ],
+      "details": "12 count"
     },
     {
       "id": "chooriyan-03",
@@ -407,9 +411,11 @@
       "alt": "Multicolor chooriyan with white bead details",
       "inStock": true,
       "visible": true,
-      "material": "",
-      "sizes": [],
-      "details": ""
+      "material": "Glass",
+      "sizes": [
+        "2.4"
+      ],
+      "details": "Metal karay on the sides"
     },
     {
       "id": "chooriyan-04",
@@ -419,9 +425,11 @@
       "alt": "Multicolor chooriyan with hanging charms",
       "inStock": true,
       "visible": true,
-      "material": "",
-      "sizes": [],
-      "details": ""
+      "material": "Glass",
+      "sizes": [
+        "2.6"
+      ],
+      "details": "Metal karay on the sides"
     },
     {
       "id": "chooriyan-05",
@@ -431,9 +439,13 @@
       "alt": "Gold-tone textured chooriyan",
       "inStock": true,
       "visible": true,
-      "material": "",
-      "sizes": [],
-      "details": ""
+      "material": "Metal",
+      "sizes": [
+        "2.4",
+        "2.6",
+        "2.8"
+      ],
+      "details": "12 count"
     },
     {
       "id": "chooriyan-06",
@@ -443,9 +455,12 @@
       "alt": "Silver-tone patterned chooriyan with multicolor accents",
       "inStock": true,
       "visible": true,
-      "material": "",
-      "sizes": [],
-      "details": ""
+      "material": "Glass",
+      "sizes": [
+        "2.4",
+        "2.6"
+      ],
+      "details": "Meenakari work, 12 count"
     },
     {
       "id": "chooriyan-07",
@@ -455,9 +470,12 @@
       "alt": "Antique gold-tone embossed chooriyan",
       "inStock": true,
       "visible": true,
-      "material": "",
-      "sizes": [],
-      "details": ""
+      "material": "Glass",
+      "sizes": [
+        "2.4",
+        "2.6"
+      ],
+      "details": "Glass Karay on the sides"
     },
     {
       "id": "chooriyan-08",
@@ -467,8 +485,11 @@
       "alt": "Silver-tone chooriyan with bead clusters",
       "inStock": true,
       "visible": true,
-      "material": "",
-      "sizes": [],
+      "material": "Metal",
+      "sizes": [
+        "2.4",
+        "2.6"
+      ],
       "details": ""
     },
     {
@@ -479,9 +500,12 @@
       "alt": "Antique gold-tone patterned chooriyan",
       "inStock": true,
       "visible": true,
-      "material": "",
-      "sizes": [],
-      "details": ""
+      "material": "Glass",
+      "sizes": [
+        "2.4",
+        "2.6"
+      ],
+      "details": "Glass Karay on the sides, 12 count"
     },
     {
       "id": "chooriyan-10",
@@ -491,9 +515,13 @@
       "alt": "Light blue chooriyan with gold accents",
       "inStock": true,
       "visible": true,
-      "material": "",
-      "sizes": [],
-      "details": ""
+      "material": "Metal",
+      "sizes": [
+        "2.4",
+        "2.6",
+        "2.8"
+      ],
+      "details": "12 count"
     },
     {
       "id": "chooriyan-11",
@@ -503,9 +531,13 @@
       "alt": "Blue chooriyan with gold accents",
       "inStock": true,
       "visible": true,
-      "material": "",
-      "sizes": [],
-      "details": ""
+      "material": "Metal",
+      "sizes": [
+        "2.4",
+        "2.6",
+        "2.8"
+      ],
+      "details": "12 count"
     },
     {
       "id": "chooriyan-12",
@@ -515,9 +547,13 @@
       "alt": "Copper-tone chooriyan with gold accents",
       "inStock": true,
       "visible": true,
-      "material": "",
-      "sizes": [],
-      "details": ""
+      "material": "Metal",
+      "sizes": [
+        "2.4",
+        "2.6",
+        "2.8"
+      ],
+      "details": "12 count"
     },
     {
       "id": "chooriyan-13",
@@ -527,9 +563,12 @@
       "alt": "Iridescent chooriyan with patterned outer bangles",
       "inStock": true,
       "visible": true,
-      "material": "",
-      "sizes": [],
-      "details": ""
+      "material": "Glass",
+      "sizes": [
+        "2.4",
+        "2.6"
+      ],
+      "details": "Glass Karay on the sides, 12 count"
     }
   ]
 }
