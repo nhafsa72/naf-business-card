@@ -31,6 +31,7 @@
       "alt": "Red and green chandbali earrings",
       "inStock": true,
       "visible": true,
+      "stockOnHand": 5,
       "material": "",
       "sizes": [],
       "details": ""
@@ -43,6 +44,7 @@
       "alt": "Blush pink chandbali earrings",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -55,6 +57,7 @@
       "alt": "Black and gold chandbali earrings",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -67,6 +70,7 @@
       "alt": "Red and gold chandbali earrings",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -79,6 +83,7 @@
       "alt": "Green and gold chandbali earrings",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -91,6 +96,7 @@
       "alt": "Blue and gold chandbali earrings",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -103,6 +109,7 @@
       "alt": "Bright red chandbali earrings",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -115,6 +122,7 @@
       "alt": "Honey gold chandbali earrings",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -127,6 +135,7 @@
       "alt": "Silver-tone chandbali earrings with white beads",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -139,6 +148,7 @@
       "alt": "Gold-tone chandbali earrings with white beads",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -151,6 +161,7 @@
       "alt": "Multicolor beaded jhumka earrings",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -163,6 +174,7 @@
       "alt": "Red floral jhumka earrings",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -175,6 +187,7 @@
       "alt": "Red classic jhumka earrings",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -187,6 +200,7 @@
       "alt": "Silver-tone floral jhumka earrings with clear beads",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -199,6 +213,7 @@
       "alt": "Gold-tone floral jhumka earrings with champagne beads",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -211,6 +226,7 @@
       "alt": "Gold-tone jhumka earrings with blush beads",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -223,6 +239,7 @@
       "alt": "Silver-tone jhumka earrings with black beads",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -235,6 +252,7 @@
       "alt": "Silver-tone jhumka earrings with green beads",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -247,6 +265,7 @@
       "alt": "Silver-tone jhumka earrings with clear beads",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -259,6 +278,7 @@
       "alt": "Silver-tone jhumka earrings with light green beads",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -271,6 +291,7 @@
       "alt": "Gold-tone jhumka earrings with red beads",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -283,6 +304,7 @@
       "alt": "Silver-tone jhumka earrings with clear beads",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -295,6 +317,7 @@
       "alt": "Gold-tone jhumka earrings with champagne beads",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -307,6 +330,7 @@
       "alt": "Silver-tone jhumka earrings with blush pink beads",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -319,6 +343,7 @@
       "alt": "Gold-tone jhumka earrings with royal blue beads",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -331,6 +356,7 @@
       "alt": "Silver-tone jhumka earrings with bright red beads",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -343,6 +369,7 @@
       "alt": "Gold-tone jhumka earrings with white pearl-style beads",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -355,6 +382,7 @@
       "alt": "Silver-tone jhumka earrings with ruby red beads",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -367,6 +395,7 @@
       "alt": "Gold-tone jhumka earrings with multicolor beads",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "",
       "sizes": [],
       "details": ""
@@ -379,6 +408,7 @@
       "alt": "Green and gold textured chooriyan",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "Metal",
       "sizes": [
         "2.4",
@@ -395,6 +425,7 @@
       "alt": "Red and gold textured chooriyan",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "Metal",
       "sizes": [
         "2.4",
@@ -411,6 +442,7 @@
       "alt": "Multicolor chooriyan with white bead details",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "Glass",
       "sizes": [
         "2.4"
@@ -425,6 +457,7 @@
       "alt": "Multicolor chooriyan with hanging charms",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "Glass",
       "sizes": [
         "2.6"
@@ -439,6 +472,7 @@
       "alt": "Gold-tone textured chooriyan",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "Metal",
       "sizes": [
         "2.4",
@@ -455,6 +489,7 @@
       "alt": "Silver-tone patterned chooriyan with multicolor accents",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "Glass",
       "sizes": [
         "2.4",
@@ -470,6 +505,7 @@
       "alt": "Antique gold-tone embossed chooriyan",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "Glass",
       "sizes": [
         "2.4",
@@ -485,6 +521,7 @@
       "alt": "Silver-tone chooriyan with bead clusters",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "Metal",
       "sizes": [
         "2.4",
@@ -500,6 +537,7 @@
       "alt": "Antique gold-tone patterned chooriyan",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "Glass",
       "sizes": [
         "2.4",
@@ -515,6 +553,7 @@
       "alt": "Light blue chooriyan with gold accents",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "Metal",
       "sizes": [
         "2.4",
@@ -531,6 +570,7 @@
       "alt": "Blue chooriyan with gold accents",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "Metal",
       "sizes": [
         "2.4",
@@ -547,6 +587,7 @@
       "alt": "Copper-tone chooriyan with gold accents",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "Metal",
       "sizes": [
         "2.4",
@@ -563,6 +604,7 @@
       "alt": "Iridescent chooriyan with patterned outer bangles",
       "inStock": true,
       "visible": true,
+      "stockOnHand": null,
       "material": "Glass",
       "sizes": [
         "2.4",
