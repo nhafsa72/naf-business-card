@@ -124,7 +124,7 @@ def owner_fields(st,data,version):
     events=[]
     for i in range(6):
         e=copy.deepcopy(saved_events[i] if i<len(saved_events) else EXTRA['upcoming_event'])
-        with st.expander(f"Event {i+1}"+(' · '+e['name'] if e['name'] else ' · empty')):
+        with st.expander(f"Event {i+1}"+(' � '+e['name'] if e['name'] else ' � empty')):
             e['visible']=st.checkbox('Show event on Home',value=e['visible'],key=f'event_visible_{i}_{version}')
             for key,label in [('name','Event name'),('date','Event date (YYYY-MM-DD)'),('start_time','Start time (24-hour HH:MM)'),('end_time','End time (24-hour HH:MM; 24:00 for midnight)'),('venue','Venue name'),('address','Full venue address'),('booth','Booth / stall number'),('details_url','Event details HTTPS link (optional)')]:
                 e[key]=st.text_input(label,value=e[key],key=f'event_{key}_{i}_{version}')
@@ -147,27 +147,7 @@ def owner_fields(st,data,version):
         data['order_steps']=[s.strip() for s in steps.splitlines() if s.strip()]
     with st.expander('Frequently asked questions'):
         data['faqs']=st.data_editor(data['faqs'] or [{'question':'','answer':''}],num_rows='dynamic',hide_index=True,key=f'faq_{version}',use_container_width=True)
-    st.subheader('Featured collection')
-    st.caption('Up to six real products. Leave unused slots blank. Prices are text, for example $12. Product photos are compressed before saving.')
-    saved=list(data['products']);products=[]
-    for i in range(6):
-        p=copy.deepcopy(saved[i]) if i<len(saved) else {'name':'','price':'','details':'','image':'','url':'','visible':False,'status':'Available'}
-        with st.expander(f"Product {i+1}"+(' · '+p['name'] if p['name'] else ' · empty')):
-            p['name']=st.text_input('Product name',p['name'],key=f'pname_{i}_{version}')
-            p['price']=st.text_input('Price (USD)',p['price'],key=f'pprice_{i}_{version}')
-            p['details']=st.text_area('Short details / available sizes',p['details'],key=f'pdetails_{i}_{version}')
-            p['status']=st.selectbox('Availability',['Available','Sold out','Coming soon'],index=['Available','Sold out','Coming soon'].index(p['status']),key=f'pstatus_{i}_{version}')
-            p['url']=st.text_input('Product post link (optional)',p['url'],key=f'purl_{i}_{version}')
-            p['visible']=st.checkbox('Show this product',p['visible'],key=f'pvisible_{i}_{version}')
-            photo=st.file_uploader('Product photo',type=['jpg','jpeg','png','webp'],key=f'pphoto_{i}_{version}')
-            if photo:
-                p['image']=product_photo(photo)
-            if p['image']:
-                st.image(base64.b64decode(p['image'].split(',',1)[1]),width=100)
-            if st.checkbox('Clear product photo',key=f'pclear_{i}_{version}'):
-                p['image']=''
-        products.append(p)
-    data['products']=products
+    st.caption('Collection photos, categories, stock, sizes and materials are managed in Collection Manager.')
     return data
 
 

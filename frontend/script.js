@@ -57,7 +57,7 @@ function calendarText(item){
   const stamp=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
   const esc=s=>String(s||'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');
   const uid=encodeURIComponent(item.name+'-'+item.date+'-'+item.booth)+'@naf-business-card.streamlit.app';
-  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//NAF by Nafees//Stall Events//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+uid,'DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(eventInstant(item.date,item.start_time,zone)),'DTEND:'+stamp(eventInstant(item.date,item.end_time,zone)),'SUMMARY:'+esc(item.name+' — NAF by Nafees'),'LOCATION:'+esc(item.venue+', '+item.address),'DESCRIPTION:'+esc('Visit NAF by Nafees at Stall '+item.booth+'.\n'+(config?.card?.public_url||'https://naf-business-card.streamlit.app/')),'END:VEVENT','END:VCALENDAR'];
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//NAF by Nafees//Stall Events//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+uid,'DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(eventInstant(item.date,item.start_time,zone)),'DTEND:'+stamp(eventInstant(item.date,item.end_time,zone)),'SUMMARY:'+esc(item.name+' - NAF by Nafees'),'LOCATION:'+esc(item.venue+', '+item.address),'DESCRIPTION:'+esc('Visit NAF by Nafees at Stall '+item.booth+'.\n'+(config?.card?.public_url||'https://naf-business-card.streamlit.app/')),'END:VEVENT','END:VCALENDAR'];
   // RFC 5545 content lines are folded at 75 UTF-8 octets.
   return lines.map(line=>{let folded='',count=0;for(const c of line){const size=new TextEncoder().encode(c).length;if(count+size>75){folded+='\r\n ';count=1;}folded+=c;count+=size;}return folded;}).join('\r\n')+'\r\n';
 }
@@ -92,7 +92,7 @@ function renderEventCard(entry,teaser=false,showTimer=false){
   box.dataset.eventName=item.name;
   if(teaser){box.setAttribute('aria-hidden','true');box.setAttribute('inert','');}
   else box.setAttribute('aria-label',item.name+' stall event');
-  if(teaser){box.append(text('p',(state==='ended'?'Event ended · ':'Next · ')+item.name,'event-peek'));return box;}
+  if(teaser){box.append(text('p',(state==='ended'?'Event ended � ':'Next � ')+item.name,'event-peek'));return box;}
   const top=text('div','','event-top');
   top.append(text('span',state==='ended'?'EVENT ENDED':state==='live'?'HAPPENING NOW':'MEET US IN PERSON','event-eyebrow'));
   const badges=text('div','','event-badges');
@@ -107,7 +107,7 @@ function renderEventCard(entry,teaser=false,showTimer=false){
   badge.append(text('span',day.toLocaleDateString('en-US',{month:'short',timeZone:'UTC'}).toUpperCase()),text('strong',day.toLocaleDateString('en-US',{day:'numeric',timeZone:'UTC'})));
   const clock=v=>{if(v==='24:00')return 'midnight';const [h,m]=v.split(':').map(Number);return (h%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(h>=12?' PM':' AM')};
   const label={'America/Chicago':'CT','America/New_York':'ET','America/Denver':'MT','America/Los_Angeles':'PT','America/Phoenix':'Arizona time','Pacific/Honolulu':'Hawaii time','America/Anchorage':'Alaska time'}[zone]||zone;
-  copy.append(text('h3',item.name),text('p',day.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'})+' · '+clock(item.start_time)+'–'+clock(item.end_time)+' '+label),text('p',item.venue,'event-venue'),text('p',item.address,'event-address'));
+  copy.append(text('h3',item.name),text('p',day.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'})+' � '+clock(item.start_time)+'-'+clock(item.end_time)+' '+label),text('p',item.venue,'event-venue'),text('p',item.address,'event-address'));
   body.append(badge,copy);box.append(top,body);
   if(state!=='ended'&&!teaser){
     const actions=text('div','','event-actions');
@@ -206,154 +206,7 @@ function withEtsy(links=[]){
  return rows;
 }
 
-let activeCategory='jhumkas';
-const collectionPhotos=[
-  {
-    "src": "collection/jhumkas/jhumka-01.jpg",
-    "alt": "Red and green chandbali earrings",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-02.jpg",
-    "alt": "Blush pink chandbali earrings",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-03.jpg",
-    "alt": "Black and gold chandbali earrings",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-04.jpg",
-    "alt": "Red and gold chandbali earrings",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-05.jpg",
-    "alt": "Green and gold chandbali earrings",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-06.jpg",
-    "alt": "Blue and gold chandbali earrings",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-07.jpg",
-    "alt": "Bright red chandbali earrings",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-08.jpg",
-    "alt": "Honey gold chandbali earrings",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-09.jpg",
-    "alt": "Silver-tone chandbali earrings with white beads",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-10.jpg",
-    "alt": "Gold-tone chandbali earrings with white beads",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-11.jpg",
-    "alt": "Multicolor beaded jhumka earrings",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-12.jpg",
-    "alt": "Red floral jhumka earrings",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-13.jpg",
-    "alt": "Red classic jhumka earrings",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-14.jpg",
-    "alt": "Silver-tone floral jhumka earrings with clear beads",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-15.jpg",
-    "alt": "Gold-tone floral jhumka earrings with champagne beads",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-16.jpg",
-    "alt": "Gold-tone jhumka earrings with blush beads",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-17.jpg",
-    "alt": "Silver-tone jhumka earrings with black beads",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-18.jpg",
-    "alt": "Silver-tone jhumka earrings with green beads",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-19.jpg",
-    "alt": "Silver-tone jhumka earrings with clear beads",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-20.jpg",
-    "alt": "Silver-tone jhumka earrings with light green beads",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-21.jpg",
-    "alt": "Gold-tone jhumka earrings with red beads",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-22.jpg",
-    "alt": "Silver-tone jhumka earrings with clear beads",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-23.jpg",
-    "alt": "Gold-tone jhumka earrings with champagne beads",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-24.jpg",
-    "alt": "Silver-tone jhumka earrings with blush pink beads",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-25.jpg",
-    "alt": "Gold-tone jhumka earrings with royal blue beads",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-26.jpg",
-    "alt": "Silver-tone jhumka earrings with bright red beads",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-27.jpg",
-    "alt": "Gold-tone jhumka earrings with white pearl-style beads",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-28.jpg",
-    "alt": "Silver-tone jhumka earrings with ruby red beads",
-    "inStock": true
-  },
-  {
-    "src": "collection/jhumkas/jhumka-29.jpg",
-    "alt": "Gold-tone jhumka earrings with multicolor beads",
-    "inStock": true
-  }
-];
+let activeCategory='jhumkas',collectionItems=[],collectionCategories=[],collectionSignature='';
 function selectCategory(id,focus=false){
  if(!$('category-'+id))return;
  activeCategory=id;
@@ -361,104 +214,67 @@ function selectCategory(id,focus=false){
  document.querySelectorAll('.collection-panel').forEach(panel=>panel.hidden=panel.id!=='collection-'+id);
  if(focus)$('category-'+id).focus();
 }
-document.querySelectorAll('[data-category]').forEach(button=>{
- button.addEventListener('click',()=>selectCategory(button.dataset.category));
- button.addEventListener('keydown',e=>{
-  const categories=['jhumkas','chooriyan','bracelets','henna'],i=categories.indexOf(button.dataset.category);
-  if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){
-   e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?categories.length-1:(i+(e.key==='ArrowRight'?1:categories.length-1))%categories.length;selectCategory(categories[next],true);
-  }
- });
-});
-const chooriyanPhotos=[
-  {
-    "src": "collection/chooriyan/chooriyan-01.jpg",
-    "alt": "Green and gold textured chooriyan",
-    "inStock": true
-  },
-  {
-    "src": "collection/chooriyan/chooriyan-02.jpg",
-    "alt": "Red and gold textured chooriyan",
-    "inStock": true
-  },
-  {
-    "src": "collection/chooriyan/chooriyan-03.jpg",
-    "alt": "Multicolor chooriyan with white bead details",
-    "inStock": true
-  },
-  {
-    "src": "collection/chooriyan/chooriyan-04.jpg",
-    "alt": "Multicolor chooriyan with hanging charms",
-    "inStock": true
-  },
-  {
-    "src": "collection/chooriyan/chooriyan-05.jpg",
-    "alt": "Gold-tone textured chooriyan",
-    "inStock": true
-  },
-  {
-    "src": "collection/chooriyan/chooriyan-06.jpg",
-    "alt": "Silver-tone patterned chooriyan with multicolor accents",
-    "inStock": true
-  },
-  {
-    "src": "collection/chooriyan/chooriyan-07.jpg",
-    "alt": "Antique gold-tone embossed chooriyan",
-    "inStock": true
-  },
-  {
-    "src": "collection/chooriyan/chooriyan-08.jpg",
-    "alt": "Silver-tone chooriyan with bead clusters",
-    "inStock": true
-  },
-  {
-    "src": "collection/chooriyan/chooriyan-09.jpg",
-    "alt": "Antique gold-tone patterned chooriyan",
-    "inStock": true
-  },
-  {
-    "src": "collection/chooriyan/chooriyan-10.jpg",
-    "alt": "Light blue chooriyan with gold accents",
-    "inStock": true
-  },
-  {
-    "src": "collection/chooriyan/chooriyan-11.jpg",
-    "alt": "Blue chooriyan with gold accents",
-    "inStock": true
-  },
-  {
-    "src": "collection/chooriyan/chooriyan-12.jpg",
-    "alt": "Copper-tone chooriyan with gold accents",
-    "inStock": true
-  },
-  {
-    "src": "collection/chooriyan/chooriyan-13.jpg",
-    "alt": "Iridescent chooriyan with patterned outer bangles",
-    "inStock": true
-  }
-];
 function renderCollection(){
- initHomeCollection();
- renderPhotoGrid('products',collectionPhotos);
- renderPhotoGrid('chooriyan-products',chooriyanPhotos);
- selectCategory(activeCategory);
-}
-function renderPhotoGrid(id,photos){
- const grid=$(id);grid.replaceChildren();
- photos.forEach((photo,i)=>{
-  const tile=text('a','','product collection-photo');tile.href=photo.src;tile.setAttribute('aria-label',photo.alt+' - '+stockLabel(photo)+' - open full photo');tile.addEventListener('click',e=>{e.preventDefault();event('product');openCollectionPhoto(photo,tile);});
-  const img=document.createElement('img');img.src=photo.src;img.alt=photo.alt;img.width=720;img.height=960;img.loading=i<6?'eager':'lazy';img.decoding='async';tile.append(img,text('span',stockLabel(photo),'stock-label'+(photo.inStock?'':' is-out')));grid.append(tile);
+ const catalog=config.card.collection||{categories:[],items:[]},signature=JSON.stringify(catalog);
+ if(signature===collectionSignature)return;
+ collectionSignature=signature;
+ if($('photo-viewer').open)$('photo-viewer').close();
+ collectionCategories=catalog.categories||[];
+ collectionItems=(catalog.items||[]).filter(p=>p.visible!==false);
+ const tabs=$('collection-tabs'),panels=$('collection-panels');tabs.replaceChildren();panels.replaceChildren();
+ collectionCategories.forEach(category=>{
+  const button=text('button',category.name);button.type='button';button.id='category-'+category.id;button.dataset.category=category.id;
+  button.setAttribute('role','tab');button.setAttribute('aria-controls','collection-'+category.id);
+  button.addEventListener('click',()=>selectCategory(category.id));
+  button.addEventListener('keydown',e=>{
+   if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;
+   e.preventDefault();const ids=collectionCategories.map(c=>c.id),i=ids.indexOf(category.id);
+   const next=e.key==='Home'?0:e.key==='End'?ids.length-1:(i+(e.key==='ArrowRight'?1:ids.length-1))%ids.length;
+   selectCategory(ids[next],true);
+  });tabs.append(button);
+  const panel=text('div','','collection-panel');panel.id='collection-'+category.id;panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',button.id);
+  const photos=collectionItems.filter(p=>p.category===category.id);
+  if(photos.length){
+   panel.append(text('p','Open a photo for a closer look, or tap the info icon for materials and available sizes.','collection-note'));
+   const grid=text('div','','products');grid.id=category.id==='jhumkas'?'products':category.id==='chooriyan'?'chooriyan-products':'products-'+category.id;
+   photos.forEach((photo,i)=>grid.append(collectionTile(photo,i)));panel.append(grid);
+  }else{
+   const welcome=text('div','','collection-welcome');welcome.append(text('p','A LITTLE MORE TO LOVE','eyebrow'),text('h3',category.name+' ? coming soon'),text('p',category.message||'We are choosing lovely new pieces for you. Message us on Instagram to ask about current availability.'),anchor('Say hello on Instagram','https://www.instagram.com/nafbynafees/','email-button'));panel.append(welcome);
+  }
+  panels.append(panel);
  });
+ if(!collectionCategories.some(c=>c.id===activeCategory))activeCategory=collectionCategories[0]?.id||'';
+ selectCategory(activeCategory);initHomeCollection();
 }
-
+function photoSource(photo){
+ const src=String(photo.src||'');
+ if(/^collection\/[a-z0-9-]+\/[a-zA-Z0-9-]+\.jpg$/.test(src))return src;
+ if(config?.preview&&src.startsWith('data:image/jpeg;base64,'))return src;
+ return safeUrl(src)||'';
+}
+function collectionTile(photo,i){
+ const tile=text('article','','product collection-photo');
+ const open=text('button','','collection-image-button');open.type='button';open.setAttribute('aria-label',photo.name+' - '+stockLabel(photo)+' - open photo');
+ const img=document.createElement('img');img.src=photoSource(photo);img.alt=photo.alt||photo.name;img.width=720;img.height=960;img.loading=i<6?'eager':'lazy';img.decoding='async';open.append(img);
+ open.addEventListener('click',()=>{event('product');openCollectionPhoto(photo,open);});
+ const info=text('button','','collection-info-button');info.type='button';info.setAttribute('aria-label','Sizes and material for '+photo.name);info.title='Sizes & material';
+ info.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg>';
+ info.addEventListener('click',()=>{event('product');openCollectionPhoto(photo,info,true);});
+ tile.append(open,text('span',stockLabel(photo),'stock-label'+(photo.inStock?'':' is-out')),info);return tile;
+}
 function stockLabel(photo){return photo.inStock?'In stock':'Out of stock';}
 let photoOpener=null;
-function openCollectionPhoto(photo,opener){
- const dialog=$('photo-viewer'),image=$('photo-viewer-image'),badge=$('photo-viewer-stock');
- photoOpener=opener;image.src=photo.src;image.alt=photo.alt;
+function openCollectionPhoto(photo,opener,focusDetails=false){
+ const dialog=$('photo-viewer'),image=$('photo-viewer-image'),badge=$('photo-viewer-stock'),details=$('photo-viewer-fields');
+ photoOpener=opener;image.src=photoSource(photo);image.alt=photo.alt||photo.name;
  badge.textContent=stockLabel(photo);badge.classList.toggle('is-out',!photo.inStock);
- dialog.setAttribute('aria-label',photo.alt+' - '+stockLabel(photo));
- dialog.showModal();
+ $('photo-viewer-name').textContent=photo.name;details.replaceChildren();
+ for(const [label,value]of [['Material',photo.material],['Available sizes',(photo.sizes||[]).join(', ')],['Details',photo.details]]){
+  if(!value)continue;details.append(text('dt',label),text('dd',value));
+ }
+ $('photo-viewer-note').hidden=!!details.children.length;
+ dialog.setAttribute('aria-label',photo.name+' - '+stockLabel(photo));dialog.showModal();
+ if(focusDetails)$('photo-viewer-details').focus({preventScroll:true});
 }
 $('photo-viewer-close').addEventListener('click',()=>$('photo-viewer').close());
 $('photo-viewer').addEventListener('click',e=>{if(e.target===$('photo-viewer'))$('photo-viewer').close();});
@@ -467,29 +283,27 @@ $('photo-viewer').addEventListener('close',()=>{if(photoOpener?.isConnected)phot
 let homeCollectionPhotos=null,homeCollectionIndex=0,homeCollectionMoving=false;
 function homeCollectionImage(photo){
  const tile=document.createElement('span');tile.className='home-collection-photo';
- const img=document.createElement('img');img.src=photo.src;img.alt='';img.width=720;img.height=960;img.decoding='async';tile.append(img);return tile;
+ const img=document.createElement('img');img.src=photoSource(photo);img.alt='';img.width=720;img.height=960;img.decoding='async';tile.append(img);return tile;
 }
 function initHomeCollection(){
- if(homeCollectionPhotos)return;
- homeCollectionPhotos=[...collectionPhotos,...chooriyanPhotos];
+ const track=$('home-collection-track');track.getAnimations().forEach(a=>a.cancel());track.replaceChildren();homeCollectionMoving=false;
+ homeCollectionPhotos=[...collectionItems];$('home-collection-card').hidden=!homeCollectionPhotos.length;
  for(let i=homeCollectionPhotos.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[homeCollectionPhotos[i],homeCollectionPhotos[j]]=[homeCollectionPhotos[j],homeCollectionPhotos[i]];}
- const track=$('home-collection-track');
- homeCollectionPhotos.slice(0,5).forEach(p=>track.append(homeCollectionImage(p)));
+ if(!homeCollectionPhotos.length)return;
+ for(let i=0;i<5;i++)track.append(homeCollectionImage(homeCollectionPhotos[i%homeCollectionPhotos.length]));
  homeCollectionIndex=5;
 }
 function rollHomeCollection(){
  const track=$('home-collection-track'),card=$('home-collection-card');
- if(!homeCollectionPhotos||homeCollectionMoving||activeTab!=='home'||document.hidden||$('photo-viewer').open||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(!homeCollectionPhotos?.length||homeCollectionMoving||activeTab!=='home'||document.hidden||$('photo-viewer').open||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  if(card.matches(':hover')||card.contains(document.activeElement))return;
- const step=track.firstElementChild.getBoundingClientRect().width+8;
- if(!step)return;
- homeCollectionMoving=true;
- const outgoing=track.firstElementChild;
+ const step=track.firstElementChild.getBoundingClientRect().width+8;if(!step)return;
+ homeCollectionMoving=true;const outgoing=track.firstElementChild;
  track.append(homeCollectionImage(homeCollectionPhotos[homeCollectionIndex%homeCollectionPhotos.length]));homeCollectionIndex++;
  const timing={duration:650,easing:'cubic-bezier(.22,.61,.36,1)'};
  const fade=outgoing.animate([{opacity:1},{opacity:0}],timing);
  const movement=track.animate([{transform:'translateX(0)'},{transform:'translateX(-'+step+'px)'}],timing);
- movement.finished.then(()=>{outgoing.remove();fade.cancel();homeCollectionMoving=false;}).catch(()=>{fade.cancel();if(track.children.length>5)track.lastElementChild.remove();homeCollectionMoving=false;});
+ movement.finished.then(()=>{outgoing.remove();fade.cancel();homeCollectionMoving=false;}).catch(()=>{fade.cancel();homeCollectionMoving=false;});
 }
-$('home-collection-card').addEventListener('click',()=>{selectCategory('jhumkas');setTab('collection');});
+$('home-collection-card').addEventListener('click',()=>{selectCategory(collectionCategories[0]?.id);setTab('collection');});
 setInterval(rollHomeCollection,1500);

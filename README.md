@@ -1,8 +1,12 @@
-# NAF by Nafees — compact business hub
+# NAF by Nafees - compact business hub
 
 Live card: https://naf-business-card.streamlit.app/
 
+Collection Manager: https://naf-business-card.streamlit.app/?page=collection
+
 Owner panel: https://naf-business-card.streamlit.app/?page=admin
+
+See [Collection Manager guide](COLLECTION_MANAGER.md) for uploading photos, item details, stock and categories.
 
 ## Customer experience
 
@@ -12,7 +16,7 @@ Delivery is across the United States, with no pickups. Orders ship within 3 days
 
 ## Owner setup
 
-Set these values in Streamlit Cloud app settings → Secrets. Never commit actual passwords or tokens:
+Set these values in Streamlit Cloud app settings  Secrets. Never commit actual passwords or tokens:
 
 ```toml
 admin_password = "YOUR-UNIQUE-RANDOM-PASSWORD-AT-LEAST-16-CHARACTERS"
@@ -30,7 +34,7 @@ Without these secrets the public card works from bundled data, but owner saves a
 
 Sign into the owner panel. Upload your real NAF logo, or place it at logo.png in the repository root. A decorative floral placeholder appears until the original logo is supplied.
 
-Add up to six real featured products with photos, USD prices, available sizes/details, product links, visibility, and Available/Sold out/Coming soon status. No example products are published as inventory. Unused slots stay hidden. Uploaded photos are compressed; keep the complete card under 900 KB.
+Use Collection Manager to upload product photos, choose categories, and edit stock, materials, available sizes, visibility and extra details. Up to 400 photos and 12 categories are supported, with up to 20 new or replacement photos per publish. The 42 existing gallery photos are included. Preview your draft and select Publish collection; visitors see published changes on their next load or refresh. The catalog is separate from the business-details editor.
 
 Edit delivery details, ordering steps and FAQs. Announcements can be shown/hidden and given an optional expiry date (UTC). Keep announcements short for the compact layout.
 
@@ -45,7 +49,10 @@ Analytics requires the GitHub token above and uses a separate data/analytics.jso
 ## Files
 
 app.py: public/owner routing, authentication and card persistence.
-owner_features.py: product/business editors, validation and aggregate counters.
+owner_features.py: business editor and validation.
+collection_store.py: catalog validation, photo processing and atomic collection publishing.
+collection_admin.py: authenticated Collection Manager.
+data/collection.json: public categories, product photos, stock and details.
 card_design.py: Python wrapper for the compact custom component.
 frontend/: static HTML/CSS/JavaScript for the public card and event callbacks.
 data/card.json: public business details, photos and links.

@@ -10,7 +10,7 @@ def flower():
     return '''<svg viewBox="0 0 160 170" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="currentColor" stroke-width="1.3"><path d="M78 106c-3-27-31-23-41-40-9-18 11-20 9-36-2-17 22-8 32-21 12-13 17 13 30 12 20-2 12 18 26 27 15 13-9 21-7 36 2 18-31 12-49 22Z"/><path d="M79 104C52 65 52 37 70 20M81 104c-2-42 7-62 28-76M80 104c11-33 27-48 49-48M78 104C51 79 39 71 35 58M80 105c-5 30 13 38 4 60M84 147c20-1 24-13 26-20-16 0-25 7-26 20M83 137c-19-1-22-10-24-16 12-1 21 5 24 16"/><path d="m70 100 1-22m7 24 4-28m3 30 12-25m-9 26 18-16"/><circle cx="71" cy="77" r="2"/><circle cx="83" cy="72" r="2"/><circle cx="98" cy="77" r="2"/></g></svg>'''
 
 
-def render_card(st,data,vcard,store=None,preview=False):
+def render_card(st,data,vcard,store=None,preview=False,catalog_override=None):
     import streamlit.components.v1 as components
     if not preview:
         st.markdown("""<style>
@@ -22,6 +22,27 @@ def render_card(st,data,vcard,store=None,preview=False):
         iframe[title*="naf_compact_card"]{border:0!important;display:block!important;width:100%!important;height:100vh!important;height:100dvh!important}
         </style>""",unsafe_allow_html=True)
     card=copy.deepcopy(data)
+    from collection_store import CollectionStore
+    if catalog_override is not None:
+        card['collection'] = catalog_override
+    else:
+        storage = CollectionStore(store) if store else None
+        try:
+            if storage:
+                catalog, _ = storage.load()
+                card['collection'] = storage.public_catalog(catalog)
+                st.session_state['last_public_collection'] = card['collection']
+            else:
+                import json
+                from collection_store import validate_catalog
+                card['collection'] = validate_catalog(json.loads((Path(__file__).parent/'data'/'collection.json').read_text('utf-8')))
+        except (RuntimeError, ValueError, FileNotFoundError):
+            if st.session_state.get('last_public_collection'):
+                card['collection'] = st.session_state['last_public_collection']
+            else:
+                import json
+                from collection_store import validate_catalog
+                card['collection'] = validate_catalog(json.loads((Path(__file__).parent/'data'/'collection.json').read_text('utf-8')))
     if not card['logo']:
         for name in ['logo.png','assets/logo.png','Logo for web.png']:
             path=Path(__file__).parent/name

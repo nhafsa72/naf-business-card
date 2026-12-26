@@ -382,3 +382,22 @@ header .logo img{display:block;width:100%;height:100%;object-fit:contain}
 .home-collection-photo img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .home-collection-card:hover{border-color:#c9ac86}
 @media(max-width:350px){.home-collection-card{padding:12px}.home-collection-heading{font-size:24px}}
+
+/* Catalog controls and the floating product details card. */
+.collection-tabs{display:flex;overflow-x:auto;scrollbar-width:thin;gap:4px}
+.collection-tabs button{flex:1 0 auto;min-width:76px;padding:10px 8px}
+.collection-image-button{display:block;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:transparent;overflow:hidden}
+.collection-image-button:focus-visible{outline-offset:-4px}
+.collection-info-button{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:32px;height:32px;min-height:32px;padding:5px;border:1px solid #d9c8b9;border-radius:50%;color:#70552c;background:#fffdf9f2;box-shadow:0 2px 7px #30271b18}
+.collection-info-button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.collection-info-button:hover{background:#f4e3e3}
+.photo-viewer-content{padding-bottom:170px}
+.photo-details-card{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);width:min(420px,calc(100% - 32px));max-height:40%;overflow:auto;padding:14px 16px;border:1px solid #e4d1c3;border-radius:16px;background:#fffaf5f5;color:#302722;box-shadow:0 8px 30px #0003;pointer-events:auto;text-align:left}
+.photo-details-top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.photo-details-top h3{margin:0;font:500 22px/1.15 'Cormorant Garamond',Georgia,serif;overflow-wrap:anywhere}
+.photo-viewer .photo-details-card .stock-label{position:static;transform:none;flex-shrink:0;padding:6px 10px;font-size:11px;max-width:none}
+.photo-details-card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 0;font-size:12px;line-height:1.5}
+.photo-details-card dt{font-weight:600;color:#765e50}
+.photo-details-card dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.photo-details-card p{margin:8px 0 0;font-size:12px;color:#756158;line-height:1.5}
+@media(max-width:350px){.photo-details-top{gap:7px}.photo-details-top h3{font-size:19px}.photo-details-card{padding:12px}.photo-viewer .photo-details-card .stock-label{font-size:10px;padding:5px 8px}}
