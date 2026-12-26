@@ -68,9 +68,13 @@ def validate_catalog(data):
         for flag in ('inStock', 'visible'):
             if type(item.get(flag)) is not bool:
                 raise ValueError('Choose valid stock and visibility settings.')
+        quantity = item.get('stockOnHand')
+        if quantity is not None and (type(quantity) is not int or not 0 <= quantity <= 999999):
+            raise ValueError('Stock on hand must be a whole number from 0 to 999999, or left blank.')
         clean_items.append({'id': key, 'category': category, 'name': name,
             'src': src, 'alt': plain(item.get('alt', name), 180, 'Photo description'),
-            'inStock': item['inStock'], 'visible': item['visible'],
+            'inStock': quantity > 0 if quantity is not None else item['inStock'], 'visible': item['visible'],
+            'stockOnHand': quantity,
             'material': plain(item.get('material', ''), 160, 'Material'),
             'sizes': sizes_list(item.get('sizes', [])),
             'details': plain(item.get('details', ''), 500, 'Extra details')})
@@ -154,6 +158,7 @@ class CollectionStore:
         public = copy.deepcopy(validate_catalog(catalog))
         public['items'] = [p for p in public['items'] if p['visible']]
         for photo in public['items']:
+            photo.pop('stockOnHand', None)
             if uploads and photo['src'] in uploads:
                 photo['src'] = 'data:image/jpeg;base64,' + base64.b64encode(uploads[photo['src']]).decode()
             elif self.ready and photo['src'].startswith('collection/uploads/'):
@@ -197,3 +202,4 @@ class CollectionStore:
                 return sha
             raise
         return blob['sha']
+

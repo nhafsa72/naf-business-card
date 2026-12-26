@@ -25,11 +25,28 @@ class CollectionTests(unittest.TestCase):
         self.assertEqual(sum(p['category']=='jhumkas' for p in clean['items']), 29)
         self.assertEqual(sum(p['category']=='chooriyan' for p in clean['items']), 13)
         self.assertTrue(all(p['inStock'] and p['visible'] for p in clean['items']))
-        self.assertTrue(all(not p['sizes'] and not p['material'] for p in clean['items']))
+        self.assertEqual([(p['material'],p['sizes']) for p in clean['items']], [(p['material'],p['sizes']) for p in self.catalog['items']])
 
     def test_sizes_remain_labels_not_decimals(self):
         self.assertEqual(sizes_list('2.4, 2.6, 2.8, 2.4'), ['2.4', '2.6', '2.8'])
         self.assertEqual(sizes_list('One size, Adjustable'), ['One size', 'Adjustable'])
+
+    def test_quantities_drive_stock_without_inventing_legacy_counts(self):
+        clean = validate_catalog(self.catalog)
+        self.assertTrue(all(p['stockOnHand'] is None for p in clean['items']))
+        self.catalog['items'][0]['stockOnHand'] = 0
+        self.catalog['items'][1]['stockOnHand'] = 7
+        self.catalog['items'][1]['inStock'] = False
+        clean = validate_catalog(self.catalog)
+        self.assertFalse(clean['items'][0]['inStock'])
+        self.assertTrue(clean['items'][1]['inStock'])
+        self.assertEqual(clean['items'][1]['stockOnHand'], 7)
+        public = self.store.public_catalog(self.catalog)
+        self.assertFalse(any('stockOnHand' in p for p in public['items']))
+        for count in (-1, 1.5, True, '4', 1000000):
+            self.catalog['items'][0]['stockOnHand'] = count
+            with self.subTest(count=count), self.assertRaises(ValueError):
+                validate_catalog(self.catalog)
 
     def test_validation_rejects_paths_duplicate_ids_and_invalid_fields(self):
         for key, value in [('src','../../secrets.toml'), ('src','https://example.com/photo.jpg'), ('inStock','false'), ('category','missing'), ('material','x'*161)]:

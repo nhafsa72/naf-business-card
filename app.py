@@ -212,7 +212,8 @@ def render_card(st, data, store=None, preview=False):
 
 
 def render_admin(st, store, settings):
-    st.title("NAF Collection Manager" if st.query_params.get("page") == "collection" else "NAF card studio")
+    if st.query_params.get("page") != "collection" or not st.session_state.get("admin_auth"):
+        st.title("NAF Collection Manager" if st.query_params.get("page") == "collection" else "NAF card studio")
     password = str(settings.get("admin_password", ""))
     if len(password) < 16:
         st.info("Admin setup required: set admin_password (at least 16 characters) in Streamlit Secrets. Public visitors can still view your card.")
@@ -235,13 +236,13 @@ def render_admin(st, store, settings):
                 st.session_state.retry_after = time.time() + 5
                 st.error("Incorrect password.")
         return
-    if st.button("Sign out"):
-        st.session_state.clear()
-        st.rerun()
     if st.query_params.get("page") == "collection":
         from collection_admin import collection_manager
         collection_manager(st, store)
         return
+    if st.button("Sign out"):
+        st.session_state.clear()
+        st.rerun()
     st.link_button("Manage collection photos, stock, sizes & materials", "?page=collection")
     analytics_panel(st, store)
     if st.query_params.get("page") == "analytics":
@@ -326,5 +327,6 @@ def render_admin(st, store, settings):
 
 if __name__ == "__main__":
     main()
+
 
 
