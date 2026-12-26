@@ -73,3 +73,4 @@ def render_card(st,data,vcard,store=None,preview=False,catalog_override=None):
                 del seen[:-500]
             else:
                 st.session_state['analytics_unavailable']=True
+

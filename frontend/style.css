@@ -401,3 +401,4 @@ header .logo img{display:block;width:100%;height:100%;object-fit:contain}
 .photo-details-card dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
 .photo-details-card p{margin:8px 0 0;font-size:12px;color:#756158;line-height:1.5}
 @media(max-width:350px){.photo-details-top{gap:7px}.photo-details-top h3{font-size:19px}.photo-details-card{padding:12px}.photo-viewer .photo-details-card .stock-label{font-size:10px;padding:5px 8px}}
+

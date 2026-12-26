@@ -106,7 +106,7 @@ def collection_manager(st, card_store):
             st.info('No photos here yet. Use Add photos to start this category.')
         else:
             lookup = {p['id']: p for p in choices}
-            selected = st.selectbox('Choose an item', list(lookup), format_func=lambda k: lookup[k]['name'] + ' � ' + names[lookup[k]['category']] + (' � hidden' if not lookup[k]['visible'] else ''), key=f'collection_selected_{version}_{category_filter}')
+            selected = st.selectbox('Choose an item', list(lookup), format_func=lambda k: lookup[k]['name'] + ' · ' + names[lookup[k]['category']] + (' · hidden' if not lookup[k]['visible'] else ''), key=f'collection_selected_{version}_{category_filter}')
             item = lookup[selected]
             image_preview(st, storage, item, uploads)
             with st.form(f'collection_edit_{version}_{selected}'):

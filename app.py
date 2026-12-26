@@ -182,7 +182,7 @@ def logo_data(upload):
 
 def main():
     import streamlit as st
-    st.set_page_config(page_title="NAF by Nafees", page_icon="??", layout="wide")
+    st.set_page_config(page_title="NAF by Nafees", page_icon="🌸", layout="wide")
     try:
         settings = dict(st.secrets)
     except FileNotFoundError:
@@ -217,7 +217,7 @@ def render_admin(st, store, settings):
     if len(password) < 16:
         st.info("Admin setup required: set admin_password (at least 16 characters) in Streamlit Secrets. Public visitors can still view your card.")
         if st.query_params.get("page") == "collection":
-            st.write("Your Collection Manager is installed. To activate it, open this app's Settings  Secrets in your Streamlit dashboard and add the admin password and GitHub storage settings from secrets.example.toml.")
+            st.write("Your Collection Manager is installed. To activate it, open this app's Settings → Secrets in your Streamlit dashboard and add the admin password and GitHub storage settings from secrets.example.toml.")
             st.link_button("Open Streamlit dashboard", "https://share.streamlit.io/")
         return
     fingerprint = hashlib.sha256(password.encode()).hexdigest()
@@ -303,7 +303,7 @@ def render_admin(st, store, settings):
         else:
             st.success("Preview ready. Review the card below, then publish when you are satisfied.")
     if st.session_state.get("pending_card"):
-        st.subheader("Preview - not published")
+        st.subheader("Preview — not published")
         render_card(st, st.session_state.pending_card, preview=True)
         left, right = st.columns(2)
         if left.button("Publish preview", type="primary"):
@@ -326,3 +326,5 @@ def render_admin(st, store, settings):
 
 if __name__ == "__main__":
     main()
+
+

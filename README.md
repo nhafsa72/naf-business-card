@@ -1,4 +1,4 @@
-# NAF by Nafees - compact business hub
+# NAF by Nafees — compact business hub
 
 Live card: https://naf-business-card.streamlit.app/
 
@@ -16,7 +16,7 @@ Delivery is across the United States, with no pickups. Orders ship within 3 days
 
 ## Owner setup
 
-Set these values in Streamlit Cloud app settings  Secrets. Never commit actual passwords or tokens:
+Set these values in Streamlit Cloud app settings → Secrets. Never commit actual passwords or tokens:
 
 ```toml
 admin_password = "YOUR-UNIQUE-RANDOM-PASSWORD-AT-LEAST-16-CHARACTERS"
@@ -66,3 +66,4 @@ streamlit run app.py
 ```
 
 For local admin use, put the secrets above in .streamlit/secrets.toml and keep it out of Git. Streamlit Community Cloud can sleep after inactivity. Saved wallet passes are not issued by this app.
+
